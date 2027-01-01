@@ -33,6 +33,9 @@ custom_components/shop_hours/
 - A new kind needs its tags in `KINDS` of `osm.py`, its name in every translation (integration and cards), its icon in
   `core.js` and its front in `scene-art.js` (tests check them).
 - The errors of aiohttp hold the address asked, which may hold a key: `osm.py` replaces them (`from None`).
+- A search that meets a busy server (429, 5xx, a connection cut) is asked again twice at most (`PAUSES`), within
+  `TIMEOUT` overall; any other answer is final. The weekly reading is not: it comes back after
+  `READ_AGAIN`.
 - The drawings of the cards are images of their own (`picture`): the ids of their patterns never meet.
 
 ## Release

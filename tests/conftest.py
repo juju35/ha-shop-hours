@@ -89,5 +89,6 @@ async def server(socket_enabled):
         with (
             patch("custom_components.shop_hours.coordinator.DEFAULT_SERVER", url),
             patch("custom_components.shop_hours.config_flow.DEFAULT_SERVER", url),
+            patch("custom_components.shop_hours.osm.PAUSES", (0, 0)),
         ):
             yield answers
