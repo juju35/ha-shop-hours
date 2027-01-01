@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Zatvorené",
+          "on": "Otvorené"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Otváracie hodiny",

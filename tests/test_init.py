@@ -37,7 +37,7 @@ async def test_the_entities(hass: HomeAssistant) -> None:
     await setup(hass, entry_of(pharmacy(), bakery()))
     state = hass.states.get("binary_sensor.pharmacie")
     assert state.state == "on"
-    assert state.attributes["device_class"] == "opening"
+    assert "device_class" not in state.attributes, "a shop is not a door of the home"
     assert state.attributes["attribution"]
     shown = ("kind", "distance", "notice", "next_change")
     assert [state.attributes[key] for key in shown] == ["pharmacy", 334, 30, "2027-01-09T18:00:00+00:00"]

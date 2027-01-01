@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Slēgts",
+          "on": "Atvērts"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Darba laiks",

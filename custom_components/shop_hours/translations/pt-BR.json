@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Fechada",
+          "on": "Aberta"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Horário de funcionamento",

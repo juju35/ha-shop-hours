@@ -44,7 +44,7 @@ export const mockShops = (state = "ok") => {
 export const mockHass = ({ dark = false, state = "ok", only = null, language = "en", clock = "12" } = {}) => {
   const shops = mockShops(state).filter((s) => !only || s.key === only);
   const id = (s) => `binary_sensor.${s.key}`;
-  const attributes = (s) => ({ device_class: "opening", friendly_name: s.name, kind: s.kind, distance: s.distance, notice: 30, next_change: s.change, week: s.week });
+  const attributes = (s) => ({ friendly_name: s.name, kind: s.kind, distance: s.distance, notice: 30, next_change: s.change, week: s.week });
   return {
     language,
     locale: { language, number_format: "language", time_format: clock },
