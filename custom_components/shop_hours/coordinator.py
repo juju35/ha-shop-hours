@@ -94,10 +94,14 @@ class ShopHours:
         self._update(now, everything=True)
         self.entry.async_on_unload(async_track_time_change(self.hass, self._async_minute, second=0))
         self.entry.async_on_unload(self._async_stop_reading)
-        if self._followed():
+        if followed := self._followed():
             stored = await self._store.async_load() or {}
             self.read_at = dt_util.parse_datetime(stored.get("read_at", ""))
-            self._read_later(max(timedelta(minutes=1), (self.read_at or now) + READ_EVERY - now))
+            wait = (self.read_at or now) + READ_EVERY - now
+            # Added before 1.2.0, their phone number was never asked: once, without waiting for the week to end
+            if any(CONF_PHONE not in subentry.data for subentry in followed.values()):
+                wait = timedelta()
+            self._read_later(max(timedelta(minutes=1), wait))
 
     def _plan(self, subentry: ConfigSubentry) -> Plan:
         data = subentry.data
@@ -195,14 +199,14 @@ class ShopHours:
         self._read_later(READ_EVERY)
         # Each change loads the place again (the update listener of the entry)
         for one, subentry in followed.items():
-            if not (found := read.get(one)):
-                continue
-            data = dict(subentry.data)
-            if understood(found.hours):
-                data[CONF_HOURS] = found.hours
-            # One typed by hand stays until the map has one
-            if found.phone:
-                data[CONF_PHONE] = found.phone
+            # Asked now, even when the map has none
+            data = {CONF_PHONE: "", **subentry.data}
+            if found := read.get(one):
+                if understood(found.hours):
+                    data[CONF_HOURS] = found.hours
+                # One typed by hand stays until the map has one
+                if found.phone:
+                    data[CONF_PHONE] = found.phone
             if data != subentry.data:
                 self.hass.config_entries.async_update_subentry(self.entry, subentry, data=data)
 

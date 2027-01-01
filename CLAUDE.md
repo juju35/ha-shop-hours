@@ -69,7 +69,8 @@ This is a **standalone integration** (it works out the hours itself and reads Op
 
 ## Data
 - The place is sent to OpenStreetMap rounded to about a kilometre, for a search only. Neither it, the names of the shops nor the address of the server (it may hold a key) go to the log, the errors or the diagnostics; tests check them.
-- The Overpass servers are shared by everyone, and the main one asks applications to go elsewhere: one question a week for all the shops of a place, a `User-Agent` of our own. Never ask more often.
+- The Overpass servers are shared by everyone, and the main one asks applications to go elsewhere: one question a week for all the shops of a place, a `User-Agent` of our own. Never ask more often
+  (one exception: a single early reading for the shops added before 1.2.0, whose phone number was never asked).
 - Hours that are not understood are refused, never guessed.
 - The mock data uses invented shops.
 - The architecture and the detailed rules are in `custom_components/shop_hours/AGENT.md`.

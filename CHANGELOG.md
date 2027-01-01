@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 - 2027-01-01
+
+### Fixes
+
+- The shops added before 1.2.0 get their phone number a minute after the update, in a single question, instead of waiting for their next weekly reading
+
 ## 1.2.0 - 2027-01-01
 
 ### Features
