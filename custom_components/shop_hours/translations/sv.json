@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Butiker kring en plats",
+        "description": "Ditt hem eller en annan plats. Lägg sedan till dina butiker en i taget, från integrationens sida.",
+        "data": {
+          "name": "Namn",
+          "location": "Plats"
+        }
+      },
+      "reconfigure": {
+        "title": "En annan plats",
+        "description": "Butiker som redan lagts till ändras inte: platsen är för kommande sökningar.",
+        "data": {
+          "name": "Namn",
+          "location": "Plats"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Den här platsen är redan inställd.",
+      "reconfigure_successful": "Platsen har ändrats."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Butik",
+      "initiate_flow": {
+        "user": "Lägg till en butik",
+        "reconfigure": "Ändra butiken"
+      },
+      "step": {
+        "user": {
+          "title": "Lägg till en butik",
+          "menu_options": {
+            "search": "Hitta den på OpenStreetMap",
+            "details": "Skriv in öppettiderna"
+          }
+        },
+        "search": {
+          "title": "Hitta en butik",
+          "description": "Bara butiker vars öppettider finns på OpenStreetMap hittas. Platsen skickas avrundad till ungefär en kilometer.",
+          "data": {
+            "kind": "Typ",
+            "name": "Namn",
+            "radius": "Avstånd"
+          },
+          "data_description": {
+            "kind": "Ingen vald: alla.",
+            "name": "En del av namnet räcker."
+          }
+        },
+        "pick": {
+          "title": "Vilken?",
+          "data": {
+            "shop": "Butik"
+          }
+        },
+        "details": {
+          "title": "Butik",
+          "data": {
+            "name": "Namn",
+            "kind": "Typ",
+            "hours": "Öppettider",
+            "follow": "Följ OpenStreetMap",
+            "closed_on_holidays": "Stängt på helgdagar",
+            "exceptions": "Särskilda dagar"
+          },
+          "data_description": {
+            "hours": "Som OpenStreetMap skriver dem: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH står för helgdagar.",
+            "follow": "Tiderna läses om en gång i veckan. Tider du rättar här står kvar.",
+            "closed_on_holidays": "När tiderna ovan inte säger något om dem.",
+            "exceptions": "En i taget: 2027-01-12 stängt den dagen; 2027-08-01/2027-08-21 stängt från den ena dagen till den andra; 2027-12-24 09:00-17:00 andra tider."
+          }
+        },
+        "reconfigure": {
+          "title": "Ändra butiken",
+          "data": {
+            "name": "Namn",
+            "kind": "Typ",
+            "hours": "Öppettider",
+            "follow": "Följ OpenStreetMap",
+            "closed_on_holidays": "Stängt på helgdagar",
+            "exceptions": "Särskilda dagar"
+          },
+          "data_description": {
+            "hours": "Som OpenStreetMap skriver dem: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH står för helgdagar.",
+            "follow": "Tiderna läses om en gång i veckan. Tider du rättar här står kvar.",
+            "closed_on_holidays": "När tiderna ovan inte säger något om dem.",
+            "exceptions": "En i taget: 2027-01-12 stängt den dagen; 2027-08-01/2027-08-21 stängt från den ena dagen till den andra; 2027-12-24 09:00-17:00 andra tider."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap svarar inte. Försök senare eller skriv in tiderna.",
+        "nothing_found": "Ingen butik med öppettider hittades. Sök längre bort eller skriv in dem.",
+        "invalid_hours": "De här tiderna går inte att förstå.",
+        "invalid_exceptions": "En av de här dagarna går inte att förstå."
+      },
+      "abort": {
+        "already_configured": "Den här butiken finns redan.",
+        "reconfigure_successful": "Butiken har ändrats."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Det butikerna delar",
+        "data": {
+          "notice": "Förvarning före en ändring",
+          "country": "Land för helgdagar",
+          "province": "Region",
+          "server": "OpenStreetMap-server"
+        },
+        "data_description": {
+          "notice": "Hur lång tid före öppning eller stängning det meddelas.",
+          "province": "När den har egna helgdagar.",
+          "server": "Adressen till en Overpass-server, med din nyckel om den kräver en."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "En fullständig webbadress behövs."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Öppettider",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Öppnade",
+              "closed": "Stängde",
+              "opening_soon": "Öppnar snart",
+              "closing_soon": "Stänger snart"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Nästa ändring"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Bageri",
+        "supermarket": "Matbutik",
+        "greengrocer": "Grönsaker",
+        "butcher": "Slaktare",
+        "pharmacy": "Apotek",
+        "health": "Hälsa",
+        "restaurant": "Restaurang",
+        "cafe": "Kafé",
+        "hairdresser": "Frisör",
+        "clothes": "Kläder",
+        "books": "Böcker",
+        "florist": "Blommor",
+        "hardware": "Järnhandel",
+        "post": "Post",
+        "bank": "Bank",
+        "recycling": "Återvinning",
+        "office": "Stadshus",
+        "other": "Butik"
+      }
+    }
+  }
+}

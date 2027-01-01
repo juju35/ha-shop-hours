@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Butikker omkring et sted",
+        "description": "Dit hjem eller et andet sted. Tilføj derefter dine butikker én ad gangen fra integrationens side.",
+        "data": {
+          "name": "Navn",
+          "location": "Sted"
+        }
+      },
+      "reconfigure": {
+        "title": "Et andet sted",
+        "description": "De butikker, der er tilføjet, ændres ikke: stedet bruges til kommende søgninger.",
+        "data": {
+          "name": "Navn",
+          "location": "Sted"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Dette sted er allerede sat op.",
+      "reconfigure_successful": "Stedet er ændret."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Butik",
+      "initiate_flow": {
+        "user": "Tilføj en butik",
+        "reconfigure": "Ret butikken"
+      },
+      "step": {
+        "user": {
+          "title": "Tilføj en butik",
+          "menu_options": {
+            "search": "Find den på OpenStreetMap",
+            "details": "Skriv åbningstiderne"
+          }
+        },
+        "search": {
+          "title": "Find en butik",
+          "description": "Kun butikker med åbningstider på OpenStreetMap findes. Stedet sendes afrundet til omkring en kilometer.",
+          "data": {
+            "kind": "Type",
+            "name": "Navn",
+            "radius": "Afstand"
+          },
+          "data_description": {
+            "kind": "Ingen valgt: alle.",
+            "name": "En del af navnet er nok."
+          }
+        },
+        "pick": {
+          "title": "Hvilken?",
+          "data": {
+            "shop": "Butik"
+          }
+        },
+        "details": {
+          "title": "Butik",
+          "data": {
+            "name": "Navn",
+            "kind": "Type",
+            "hours": "Åbningstider",
+            "follow": "Følg OpenStreetMap",
+            "closed_on_holidays": "Lukket på helligdage",
+            "exceptions": "Særlige dage"
+          },
+          "data_description": {
+            "hours": "Som OpenStreetMap skriver dem: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH står for helligdage.",
+            "follow": "Tiderne læses igen en gang om ugen. Tider, du retter her, bliver stående.",
+            "closed_on_holidays": "Når tiderne ovenfor ikke siger noget om dem.",
+            "exceptions": "Én ad gangen: 2027-01-12 lukket den dag; 2027-08-01/2027-08-21 lukket fra den ene dag til den anden; 2027-12-24 09:00-17:00 andre tider."
+          }
+        },
+        "reconfigure": {
+          "title": "Ret butikken",
+          "data": {
+            "name": "Navn",
+            "kind": "Type",
+            "hours": "Åbningstider",
+            "follow": "Følg OpenStreetMap",
+            "closed_on_holidays": "Lukket på helligdage",
+            "exceptions": "Særlige dage"
+          },
+          "data_description": {
+            "hours": "Som OpenStreetMap skriver dem: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH står for helligdage.",
+            "follow": "Tiderne læses igen en gang om ugen. Tider, du retter her, bliver stående.",
+            "closed_on_holidays": "Når tiderne ovenfor ikke siger noget om dem.",
+            "exceptions": "Én ad gangen: 2027-01-12 lukket den dag; 2027-08-01/2027-08-21 lukket fra den ene dag til den anden; 2027-12-24 09:00-17:00 andre tider."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap svarer ikke. Prøv igen senere, eller skriv tiderne.",
+        "nothing_found": "Ingen butik fundet med åbningstider. Søg længere væk, eller skriv dem.",
+        "invalid_hours": "Disse tider forstås ikke.",
+        "invalid_exceptions": "En af disse dage forstås ikke."
+      },
+      "abort": {
+        "already_configured": "Denne butik er der allerede.",
+        "reconfigure_successful": "Butikken er ændret."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Det butikkerne deler",
+        "data": {
+          "notice": "Varsel før en ændring",
+          "country": "Land for helligdage",
+          "province": "Region",
+          "server": "OpenStreetMap-server"
+        },
+        "data_description": {
+          "notice": "Hvor lang tid før åbning eller lukning der gives besked.",
+          "province": "Når den har sine egne helligdage.",
+          "server": "Adressen på en Overpass-server, med din nøgle hvis den kræver en."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "En fuld webadresse er nødvendig."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Åbningstider",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Åbnede",
+              "closed": "Lukkede",
+              "opening_soon": "Åbner snart",
+              "closing_soon": "Lukker snart"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Næste ændring"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Bager",
+        "supermarket": "Supermarked",
+        "greengrocer": "Grønthandler",
+        "butcher": "Slagter",
+        "pharmacy": "Apotek",
+        "health": "Sundhed",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "hairdresser": "Frisør",
+        "clothes": "Tøj",
+        "books": "Bøger",
+        "florist": "Blomster",
+        "hardware": "Byggemarked",
+        "post": "Posthus",
+        "bank": "Bank",
+        "recycling": "Genbrug",
+        "office": "Rådhus",
+        "other": "Butik"
+      }
+    }
+  }
+}

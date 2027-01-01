@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Veikali ap vietu",
+        "description": "Jūsu mājas vai cita vieta. Pēc tam pievienojiet veikalus pa vienam integrācijas lapā.",
+        "data": {
+          "name": "Nosaukums",
+          "location": "Vieta"
+        }
+      },
+      "reconfigure": {
+        "title": "Cita vieta",
+        "description": "Jau pievienotie veikali nemainās: vieta vajadzīga turpmākajai meklēšanai.",
+        "data": {
+          "name": "Nosaukums",
+          "location": "Vieta"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Šī vieta jau ir iestatīta.",
+      "reconfigure_successful": "Vieta ir mainīta."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Veikals",
+      "initiate_flow": {
+        "user": "Pievienot veikalu",
+        "reconfigure": "Mainīt veikalu"
+      },
+      "step": {
+        "user": {
+          "title": "Pievienot veikalu",
+          "menu_options": {
+            "search": "Atrast OpenStreetMap",
+            "details": "Ievadīt darba laiku"
+          }
+        },
+        "search": {
+          "title": "Atrast veikalu",
+          "description": "Tiek atrasti tikai veikali, kuru darba laiks ir OpenStreetMap. Vieta tiek nosūtīta, noapaļota līdz aptuveni kilometram.",
+          "data": {
+            "kind": "Veids",
+            "name": "Nosaukums",
+            "radius": "Attālums"
+          },
+          "data_description": {
+            "kind": "Nekas nav izvēlēts: visi.",
+            "name": "Pietiek ar daļu nosaukuma."
+          }
+        },
+        "pick": {
+          "title": "Kurš?",
+          "data": {
+            "shop": "Veikals"
+          }
+        },
+        "details": {
+          "title": "Veikals",
+          "data": {
+            "name": "Nosaukums",
+            "kind": "Veids",
+            "hours": "Darba laiks",
+            "follow": "Sekot OpenStreetMap",
+            "closed_on_holidays": "Slēgts svētku dienās",
+            "exceptions": "Īpašas dienas"
+          },
+          "data_description": {
+            "hours": "Kā to raksta OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH nozīmē svētku dienas.",
+            "follow": "Darba laiks tiek nolasīts no jauna reizi nedēļā. Šeit labotais paliek nemainīts.",
+            "closed_on_holidays": "Ja iepriekš norādītais laiks par tām neko nesaka.",
+            "exceptions": "Pa vienai: 2027-01-12 tajā dienā slēgts; 2027-08-01/2027-08-21 slēgts no vienas dienas līdz otrai; 2027-12-24 09:00-17:00 cits laiks."
+          }
+        },
+        "reconfigure": {
+          "title": "Mainīt veikalu",
+          "data": {
+            "name": "Nosaukums",
+            "kind": "Veids",
+            "hours": "Darba laiks",
+            "follow": "Sekot OpenStreetMap",
+            "closed_on_holidays": "Slēgts svētku dienās",
+            "exceptions": "Īpašas dienas"
+          },
+          "data_description": {
+            "hours": "Kā to raksta OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH nozīmē svētku dienas.",
+            "follow": "Darba laiks tiek nolasīts no jauna reizi nedēļā. Šeit labotais paliek nemainīts.",
+            "closed_on_holidays": "Ja iepriekš norādītais laiks par tām neko nesaka.",
+            "exceptions": "Pa vienai: 2027-01-12 tajā dienā slēgts; 2027-08-01/2027-08-21 slēgts no vienas dienas līdz otrai; 2027-12-24 09:00-17:00 cits laiks."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap neatbild. Mēģiniet vēlāk vai ievadiet darba laiku.",
+        "nothing_found": "Nav atrasts veikals ar darba laiku. Meklējiet tālāk vai ievadiet to.",
+        "invalid_hours": "Šis darba laiks nav saprotams.",
+        "invalid_exceptions": "Viena no šīm dienām nav saprotama."
+      },
+      "abort": {
+        "already_configured": "Šis veikals jau ir pievienots.",
+        "reconfigure_successful": "Veikals ir mainīts."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Veikalu kopīgie iestatījumi",
+        "data": {
+          "notice": "Brīdinājums pirms izmaiņām",
+          "country": "Svētku dienu valsts",
+          "province": "Reģions",
+          "server": "OpenStreetMap serveris"
+        },
+        "data_description": {
+          "notice": "Cik ilgi pirms atvēršanas vai slēgšanas paziņot.",
+          "province": "Ja tam ir savas svētku dienas.",
+          "server": "Overpass servera adrese, ar jūsu atslēgu, ja tā vajadzīga."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "Vajadzīga pilna tīmekļa adrese."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Darba laiks",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Atvērās",
+              "closed": "Slēgts",
+              "opening_soon": "Drīz atvērs",
+              "closing_soon": "Drīz slēgs"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Nākamās izmaiņas"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Maiznīca",
+        "supermarket": "Lielveikals",
+        "greengrocer": "Dārzeņi",
+        "butcher": "Gaļas veikals",
+        "pharmacy": "Aptieka",
+        "health": "Veselība",
+        "restaurant": "Restorāns",
+        "cafe": "Kafejnīca",
+        "hairdresser": "Frizieris",
+        "clothes": "Apģērbs",
+        "books": "Grāmatas",
+        "florist": "Ziedi",
+        "hardware": "Saimniecība",
+        "post": "Pasts",
+        "bank": "Banka",
+        "recycling": "Šķirošana",
+        "office": "Pašvaldība",
+        "other": "Veikals"
+      }
+    }
+  }
+}

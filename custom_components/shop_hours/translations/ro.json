@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Magazine în jurul unui loc",
+        "description": "Casa dumneavoastră sau alt loc. Adăugați apoi magazinele unul câte unul, din pagina integrării.",
+        "data": {
+          "name": "Nume",
+          "location": "Loc"
+        }
+      },
+      "reconfigure": {
+        "title": "Alt loc",
+        "description": "Magazinele deja adăugate rămân neschimbate: locul servește la căutările următoare.",
+        "data": {
+          "name": "Nume",
+          "location": "Loc"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Acest loc este deja configurat.",
+      "reconfigure_successful": "Locul a fost modificat."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Magazin",
+      "initiate_flow": {
+        "user": "Adăugați un magazin",
+        "reconfigure": "Modificați magazinul"
+      },
+      "step": {
+        "user": {
+          "title": "Adăugați un magazin",
+          "menu_options": {
+            "search": "Căutați-l pe OpenStreetMap",
+            "details": "Scrieți programul"
+          }
+        },
+        "search": {
+          "title": "Căutați un magazin",
+          "description": "Se găsesc doar magazinele al căror program este pe OpenStreetMap. Locul este trimis rotunjit la aproximativ un kilometru.",
+          "data": {
+            "kind": "Tip",
+            "name": "Nume",
+            "radius": "Distanță"
+          },
+          "data_description": {
+            "kind": "Niciunul ales: toate.",
+            "name": "Este suficientă o parte din nume."
+          }
+        },
+        "pick": {
+          "title": "Care?",
+          "data": {
+            "shop": "Magazin"
+          }
+        },
+        "details": {
+          "title": "Magazin",
+          "data": {
+            "name": "Nume",
+            "kind": "Tip",
+            "hours": "Program",
+            "follow": "Urmați OpenStreetMap",
+            "closed_on_holidays": "Închis de sărbătorile legale",
+            "exceptions": "Zile speciale"
+          },
+          "data_description": {
+            "hours": "Așa cum le scrie OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH înseamnă sărbătorile legale.",
+            "follow": "Programul este recitit o dată pe săptămână. Cel corectat aici rămâne așa.",
+            "closed_on_holidays": "Când programul de mai sus nu spune nimic despre ele.",
+            "exceptions": "Una câte una: 2027-01-12 închis în acea zi; 2027-08-01/2027-08-21 închis de la o zi la alta; 2027-12-24 09:00-17:00 alt program."
+          }
+        },
+        "reconfigure": {
+          "title": "Modificați magazinul",
+          "data": {
+            "name": "Nume",
+            "kind": "Tip",
+            "hours": "Program",
+            "follow": "Urmați OpenStreetMap",
+            "closed_on_holidays": "Închis de sărbătorile legale",
+            "exceptions": "Zile speciale"
+          },
+          "data_description": {
+            "hours": "Așa cum le scrie OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH înseamnă sărbătorile legale.",
+            "follow": "Programul este recitit o dată pe săptămână. Cel corectat aici rămâne așa.",
+            "closed_on_holidays": "Când programul de mai sus nu spune nimic despre ele.",
+            "exceptions": "Una câte una: 2027-01-12 închis în acea zi; 2027-08-01/2027-08-21 închis de la o zi la alta; 2027-12-24 09:00-17:00 alt program."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap nu răspunde. Încercați mai târziu sau scrieți programul.",
+        "nothing_found": "Niciun magazin găsit cu programul său. Căutați mai departe sau scrieți-l.",
+        "invalid_hours": "Acest program nu este înțeles.",
+        "invalid_exceptions": "Una dintre aceste zile nu este înțeleasă."
+      },
+      "abort": {
+        "already_configured": "Acest magazin există deja.",
+        "reconfigure_successful": "Magazinul a fost modificat."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ce au în comun magazinele",
+        "data": {
+          "notice": "Preaviz înainte de o schimbare",
+          "country": "Țara sărbătorilor legale",
+          "province": "Regiune",
+          "server": "Server OpenStreetMap"
+        },
+        "data_description": {
+          "notice": "Cu cât timp înainte se anunță deschiderea sau închiderea.",
+          "province": "Când are propriile sărbători legale.",
+          "server": "Adresa unui server Overpass, cu cheia dumneavoastră dacă este necesară."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "Este necesară o adresă web completă."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Program",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "S-a deschis",
+              "closed": "S-a închis",
+              "opening_soon": "Se deschide în curând",
+              "closing_soon": "Se închide în curând"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Următoarea schimbare"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Brutărie",
+        "supermarket": "Supermarket",
+        "greengrocer": "Aprozar",
+        "butcher": "Măcelărie",
+        "pharmacy": "Farmacie",
+        "health": "Sănătate",
+        "restaurant": "Restaurant",
+        "cafe": "Cafenea",
+        "hairdresser": "Frizerie",
+        "clothes": "Haine",
+        "books": "Librărie",
+        "florist": "Florărie",
+        "hardware": "Bricolaj",
+        "post": "Poștă",
+        "bank": "Bancă",
+        "recycling": "Reciclare",
+        "office": "Primărie",
+        "other": "Magazin"
+      }
+    }
+  }
+}

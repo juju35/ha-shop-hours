@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Shops around a place",
+        "description": "Your home, or another place. Then add your shops one by one, from the page of the integration.",
+        "data": {
+          "name": "Name",
+          "location": "Place"
+        }
+      },
+      "reconfigure": {
+        "title": "Another place",
+        "description": "The shops already added stay as they are: the place is for the searches to come.",
+        "data": {
+          "name": "Name",
+          "location": "Place"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This place is already set up.",
+      "reconfigure_successful": "The place was changed."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Shop",
+      "initiate_flow": {
+        "user": "Add a shop",
+        "reconfigure": "Change the shop"
+      },
+      "step": {
+        "user": {
+          "title": "Add a shop",
+          "menu_options": {
+            "search": "Find it on OpenStreetMap",
+            "details": "Type its opening hours"
+          }
+        },
+        "search": {
+          "title": "Find a shop",
+          "description": "Only the shops whose opening hours are on OpenStreetMap are found. The place is sent rounded to about a kilometre.",
+          "data": {
+            "kind": "Kind",
+            "name": "Name",
+            "radius": "Distance"
+          },
+          "data_description": {
+            "kind": "None chosen: all of them.",
+            "name": "A part of it is enough."
+          }
+        },
+        "pick": {
+          "title": "Which one?",
+          "data": {
+            "shop": "Shop"
+          }
+        },
+        "details": {
+          "title": "Shop",
+          "data": {
+            "name": "Name",
+            "kind": "Kind",
+            "hours": "Opening hours",
+            "follow": "Keep up with OpenStreetMap",
+            "closed_on_holidays": "Closed on public holidays",
+            "exceptions": "Unusual days"
+          },
+          "data_description": {
+            "hours": "As OpenStreetMap writes them: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH stands for the public holidays.",
+            "follow": "The hours are read again once a week. Hours you correct here stay as you write them.",
+            "closed_on_holidays": "When the hours above say nothing about them.",
+            "exceptions": "One by one: 2027-01-12 closed that day; 2027-08-01/2027-08-21 closed from one day to the other; 2027-12-24 09:00-17:00 other hours."
+          }
+        },
+        "reconfigure": {
+          "title": "Change the shop",
+          "data": {
+            "name": "Name",
+            "kind": "Kind",
+            "hours": "Opening hours",
+            "follow": "Keep up with OpenStreetMap",
+            "closed_on_holidays": "Closed on public holidays",
+            "exceptions": "Unusual days"
+          },
+          "data_description": {
+            "hours": "As OpenStreetMap writes them: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH stands for the public holidays.",
+            "follow": "The hours are read again once a week. Hours you correct here stay as you write them.",
+            "closed_on_holidays": "When the hours above say nothing about them.",
+            "exceptions": "One by one: 2027-01-12 closed that day; 2027-08-01/2027-08-21 closed from one day to the other; 2027-12-24 09:00-17:00 other hours."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap does not answer. Try again later, or type the hours.",
+        "nothing_found": "No shop found with its opening hours. Look further, or type them.",
+        "invalid_hours": "These hours are not understood.",
+        "invalid_exceptions": "One of these days is not understood."
+      },
+      "abort": {
+        "already_configured": "This shop is already there.",
+        "reconfigure_successful": "The shop was changed."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "What the shops share",
+        "data": {
+          "notice": "Notice before a change",
+          "country": "Country of the public holidays",
+          "province": "Region",
+          "server": "OpenStreetMap server"
+        },
+        "data_description": {
+          "notice": "How long before a shop opens or closes it is told.",
+          "province": "When it has public holidays of its own.",
+          "server": "The address of an Overpass server, with your key if it needs one."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "A complete web address is needed."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Opening hours",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Opened",
+              "closed": "Closed",
+              "opening_soon": "Opens soon",
+              "closing_soon": "Closes soon"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Next change"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Bakery",
+        "supermarket": "Supermarket",
+        "greengrocer": "Greengrocer",
+        "butcher": "Butcher",
+        "pharmacy": "Pharmacy",
+        "health": "Health",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "hairdresser": "Hairdresser",
+        "clothes": "Clothes",
+        "books": "Books",
+        "florist": "Florist",
+        "hardware": "Hardware",
+        "post": "Post office",
+        "bank": "Bank",
+        "recycling": "Recycling",
+        "office": "Town hall",
+        "other": "Shop"
+      }
+    }
+  }
+}
