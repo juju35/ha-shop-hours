@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Затворено",
+          "on": "Отворено"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Работно време",

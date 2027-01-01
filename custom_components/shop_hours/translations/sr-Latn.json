@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Zatvoreno",
+          "on": "Otvoreno"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Radno vreme",

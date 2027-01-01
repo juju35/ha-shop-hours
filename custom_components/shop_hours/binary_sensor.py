@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity
+from homeassistant.components.binary_sensor import BinarySensorEntity
 from homeassistant.const import MATCH_ALL
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
@@ -41,10 +41,12 @@ def _shown(day: Day) -> dict[str, Any]:
 
 
 class ShopOpen(ShopEntity, BinarySensorEntity):
-    """On while the shop is open."""
+    """On while the shop is open.
+
+    No device class: `opening` is for the doors and windows of the home, and security panels would watch the shop.
+    """
 
     _attr_name = None
-    _attr_device_class = BinarySensorDeviceClass.OPENING
     # For the cards: the history has no use for them.
     _unrecorded_attributes = frozenset({MATCH_ALL})
 

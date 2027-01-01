@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2027-01-01
+
+### Fixes
+
+- A shop is no longer taken for a door or a window of the home: its sensor has no `opening` device class any more, so security panels, alarms and cards that look for openings leave it alone. It still reads *Open* or *Closed*
+
 ## 1.0.0 - 2027-01-01
 
 ### Features

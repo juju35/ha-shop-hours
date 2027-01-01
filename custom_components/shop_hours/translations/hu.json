@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Zárva",
+          "on": "Nyitva"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Nyitvatartás",

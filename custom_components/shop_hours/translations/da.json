@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Lukket",
+          "on": "Åben"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Åbningstider",

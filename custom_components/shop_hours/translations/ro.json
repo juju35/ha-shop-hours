@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Închis",
+          "on": "Deschis"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Program",

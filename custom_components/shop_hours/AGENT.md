@@ -14,7 +14,7 @@ custom_components/shop_hours/
 ├── holidays.py        # The public holidays, by the `holidays` library Home Assistant uses too
 ├── coordinator.py     # ShopHours (entry.runtime_data): the shops every minute, their hours once a week
 ├── entity.py          # The device of a shop
-├── binary_sensor.py   # Open or not; its attributes (not recorded) are what the cards show
+├── binary_sensor.py   # Open or not; its attributes (not recorded) are what the cards show. No device class: a shop is not a door of the home
 ├── sensor.py          # The next change
 ├── event.py           # opened, closed, opening_soon, closing_soon
 ├── config_flow.py     # The place, its options, and a subentry for each shop

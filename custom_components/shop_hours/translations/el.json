@@ -127,6 +127,14 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "open": {
+        "state": {
+          "off": "Κλειστό",
+          "on": "Ανοιχτό"
+        }
+      }
+    },
     "event": {
       "opening": {
         "name": "Ωράριο λειτουργίας",
