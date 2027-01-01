@@ -26,6 +26,8 @@ export const SHOTS = [
   ...pair("mini-card-soon", { ...mini, hass: { state: "soon" } }),
   ...pair("mini-card-closed", { ...mini, hass: { state: "closed" } }),
   ...pair("mini-card-holiday", { ...mini, hass: { state: "holiday" } }),
+  // No shop yet.
+  ...pair("mini-card-empty", { ...mini, hass: { state: "none" } }),
   // And the front of a single shop.
   ...pair("mini-card-one", { ...mini, hass: one("ok") }),
   ...pair("mini-card-one-soon", { ...mini, hass: one("soon") }),

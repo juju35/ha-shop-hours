@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2027-01-01
+
+### Features
+
+- Without any shop yet, the cards keep their illustrated header and offer a button to add one, instead of a line of text that looked like an error
+- The mini card takes the whole width of a section by default, instead of half of it; a width already set on the dashboard is kept
+
 ## 1.0.1 - 2027-01-01
 
 ### Fixes

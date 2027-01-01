@@ -159,6 +159,7 @@ test("at their minimum width and wider, nothing leaves the card and no text lies
     ...matrix([{ type: "shop-hours-card", config: {}, detail: '[data-arg="binary_sensor.pharmacy"]' }], [208, 300, 480]),
     ...matrix([{ type: "shop-hours-mini-card", config: {} }, { type: "shop-hours-mini-card", config: {}, hass: one }], [156, 208, 245, 300, 400]),
     ...matrix([{ type: "shop-hours-mini-card", config: {}, zoom: true }], [208, 300, 480]),
+    ...matrix([{ type: "shop-hours-mini-card", config: {}, hass: { state: "none" } }, { type: "shop-hours-card", config: { illustration: false }, hass: { state: "none" } }], [156, 208, 300, 480]),
   ];
   const results = await measure(cases);
   results.forEach((r, i) => {

@@ -41,9 +41,9 @@ export class IllustratedCard extends HTMLElement {
     return {};
   }
 
-  // 8 columns: 208 px on a phone; the folded mini card fits in 6.
+  // The whole width of a section. 8 columns: 208 px on a phone; the folded mini card fits in 6.
   getGridOptions() {
-    return this._isFolded() ? { columns: 6, min_columns: 6 } : { columns: 12, min_columns: 8 };
+    return { columns: 12, min_columns: this._isFolded() ? 6 : 8 };
   }
 
   setConfig(config) {
@@ -241,7 +241,7 @@ export class IllustratedCard extends HTMLElement {
   }
 
   _zoomButton() {
-    if (!this.constructor.mini || this._config.zoom === false) return "";
+    if (!this.constructor.mini || this._config.zoom === false || this._isEmpty()) return "";
     const z = this._zoomed;
     return this._tool("zoom", z ? ICONS.collapse : ICONS.expand, this._t(z ? "zoom_out" : "zoom_in"), ` aria-expanded="${z}"`);
   }
@@ -256,12 +256,10 @@ export class IllustratedCard extends HTMLElement {
   }
 
   _render() {
-    const empty = this._emptyText();
-    const art = empty || this._config.illustration === false ? "" : `${sceneStyle(this._night())}\n`;
+    const art = this._config.illustration === false ? "" : `${sceneStyle(this._night())}\n`;
     const styles = `<style>${COMMON_STYLE}${BANNER_STYLE}${art}${BASE_STYLE}${CARD_STYLE}</style>`;
-    if (empty) return `${styles}<ha-card><div class="warning">${esc(empty)}</div></ha-card>`;
     const popup = this._detail ? this._detailHtml() : "";
-    const body = this._isFolded() ? this._miniLine() : `<div class="content">${this._body()}</div>`;
+    const body = this._isEmpty() ? this._emptyBody() : this._isFolded() ? this._miniLine() : `<div class="content">${this._body()}</div>`;
     return `${styles}<ha-card class="${this._isFolded() ? "folded" : ""}${popup ? " pop" : ""}">
         ${this._header()}
         ${body}

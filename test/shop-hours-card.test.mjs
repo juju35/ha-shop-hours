@@ -118,7 +118,15 @@ test("the mini card: the header alone, then the full card", () => {
 });
 
 test("no shop, or none that answers", () => {
-  has(said(card(mc.ShopHoursCard, {}, mockHass({ state: "none" }))), ["No shop found"]);
+  for (const Cls of [mc.ShopHoursCard, mc.ShopHoursMiniCard]) {
+    const none = card(Cls, {}, mockHass({ state: "none" }));
+    has(said(none), ["Shops", "No shop", "Add a shop"]);
+    assert.match(none._render(), /class="banner/);
+    assert.doesNotMatch(none._render(), /data-action="zoom"/);
+    // The settings are out of reach of the others
+    none._hass.user.is_admin = false;
+    assert.doesNotMatch(none._render(), /data-action="add"/);
+  }
   has(said(card(mc.ShopHoursCard, {}, mockHass({ state: "off" }))), ["Offline"]);
 });
 

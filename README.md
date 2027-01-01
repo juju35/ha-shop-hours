@@ -276,6 +276,12 @@ On a public holiday:
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-shop-hours/main/screenshots/mini-card-holiday.png" alt="public holiday" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-shop-hours/main/screenshots/mini-card-holiday-dark.png" alt="public holiday, dark theme" width="380"> |
 
+Without any shop yet, a button leads to the integration to add one:
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-shop-hours/main/screenshots/mini-card-empty.png" alt="no shop yet" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-shop-hours/main/screenshots/mini-card-empty-dark.png" alt="no shop yet, dark theme" width="380"> |
+
 A single shop: open, closing soon, closed, on a public holiday:
 
 | Light | Dark |

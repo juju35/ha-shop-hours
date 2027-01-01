@@ -3,12 +3,14 @@
 // ---------------------------------------------------------------------------
 import { IllustratedCard } from "./base-card.js";
 import { ICONS } from "./core.js";
-import { esc, svgIcon } from "./helpers.js";
+import { esc, navigate, svgIcon } from "./helpers.js";
 import { MAX_HOUSES, shopSvg, streetSvg } from "./scene.js";
 import { HOUSE, SHOP_W } from "./scene-art.js";
 import { axisOf, inOrder, shopIds, shopOf } from "./shop-data.js";
 
 const HOUR = 3600000;
+// The street of a card without any shop yet, all closed.
+const EXAMPLES = ["bakery", "supermarket", "pharmacy", "post"];
 
 export class ShopHoursCard extends IllustratedCard {
   static getConfigElement() {
@@ -16,7 +18,7 @@ export class ShopHoursCard extends IllustratedCard {
   }
 
   getCardSize() {
-    return this._isFolded() ? 2 : 3 + (this._data?.shops.length ?? 3);
+    return this._isFolded() || (this._data && this._isEmpty()) ? 2 : 3 + (this._data?.shops.length ?? 3);
   }
 
   // What the render depends on: language, theme, the registries, the state of each shop, the minute.
@@ -43,8 +45,14 @@ export class ShopHoursCard extends IllustratedCard {
     };
   }
 
-  _emptyText() {
-    return this._data.shops.length ? null : this._t("no_source");
+  _isEmpty() {
+    return !this._data.shops.length;
+  }
+
+  // No shop yet: the button that leads where they are added, for those who may open it.
+  _emptyBody() {
+    if (this._hass.user?.is_admin === false) return "";
+    return `<div class="content"><button class="tile add s-info" data-action="add">${svgIcon(ICONS.add)}<span>${esc(this._t("add_shop"))}</span></button></div>`;
   }
 
   _one() {
@@ -64,6 +72,7 @@ export class ShopHoursCard extends IllustratedCard {
 
   _pillText() {
     const { shops, open, holiday } = this._data;
+    if (this._isEmpty()) return this._t("no_shop");
     if (shops.every((s) => s.gone)) return this._t("offline");
     if (open.length && open.every((s) => s.soon)) return this._t("closing_soon");
     const one = this._one();
@@ -86,7 +95,8 @@ export class ShopHoursCard extends IllustratedCard {
       const note = this._data.holiday ? this._t("holiday") : null;
       return { one: true, width: SHOP_W, art: shopSvg(night, sign(one), { door, note }) };
     }
-    const shown = this._data.shops.slice(0, MAX_HOUSES);
+    const shops = this._isEmpty() ? EXAMPLES.map((kind) => ({ kind, level: "na" })) : this._data.shops;
+    const shown = shops.slice(0, MAX_HOUSES);
     return { one: false, width: shown.length * HOUSE + 4, art: streetSvg(night, shown.map(sign)) };
   }
 
@@ -215,6 +225,7 @@ export class ShopHoursCard extends IllustratedCard {
   }
 
   _action(action, arg, ev) {
-    if (action === "more") this._openDetail({ id: arg }, ev?.detail === 0);
+    if (action === "add") navigate("/config/integrations/integration/shop_hours");
+    else if (action === "more") this._openDetail({ id: arg }, ev?.detail === 0);
   }
 }
