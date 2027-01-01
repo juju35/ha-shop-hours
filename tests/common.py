@@ -52,6 +52,8 @@ class Server:
         self.more: dict[str, Any] = {}
         self.asked: list[str] = []
         self.agents: list[str] = []
+        # What the next questions meet, before any answer: an HTTP status, or None for a connection cut
+        self.trouble: list[int | None] = []
 
     def app(self) -> web.Application:
         app = web.Application()
@@ -61,6 +63,10 @@ class Server:
     async def handle(self, request: web.Request) -> web.Response:
         self.asked.append((await request.post())["data"])
         self.agents.append(request.headers["User-Agent"])
+        if self.trouble:
+            if (status := self.trouble.pop(0)) is None:
+                request.transport.close()
+            return web.Response(status=status or 500)
         if self.status != 200 or self.body is not None:
             return web.Response(status=self.status, body=self.body)
         return web.json_response({"elements": self.elements, **self.more})

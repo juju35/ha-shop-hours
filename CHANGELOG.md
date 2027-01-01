@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2027-01-01
+
+### Fixes
+
+- The search for a shop no longer fails now and then with "OpenStreetMap does not answer": when the server is busy or cuts the connection, the question is asked again, twice at most
+- A search that fails writes its reason to the log
+
 ## 1.0.0 - 2027-01-01
 
 ### Features

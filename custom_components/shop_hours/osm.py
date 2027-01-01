@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 from dataclasses import dataclass
@@ -14,8 +15,17 @@ import aiohttp
 from .const import VERSION
 
 # The servers ask who is asking, and refuse the name of a library.
-HEADERS = {"User-Agent": f"ha-shop-hours/{VERSION} (+https://github.com/juju35/ha-shop-hours)"}
-TIMEOUT = aiohttp.ClientTimeout(total=60)
+# A connection kept open may have been closed by the server in the meantime: each question has its own.
+HEADERS = {
+    "User-Agent": f"ha-shop-hours/{VERSION} (+https://github.com/juju35/ha-shop-hours)",
+    "Connection": "close",
+}
+# For a question, asked again included
+TIMEOUT = 60
+# A search, someone waiting for it, is asked again: several machines may answer in turn at the same address, one that is
+# busy or down does not say that the next one is. The weekly reading waits for its next turn instead.
+PAUSES = (1, 4)
+BUSY = {429, 500, 502, 503, 504}
 MAX_JSON = 8 * 1024 * 1024
 MAX_FOUND = 2000
 # Two decimals are about a kilometre: the home itself is not told. The margin makes up for it, the distances are worked
@@ -53,6 +63,10 @@ KIND_NAMES = (*KINDS, OTHER)
 
 class OsmError(Exception):
     """The server could not be read."""
+
+
+class OsmBusy(OsmError):
+    """The server could not be read, but may be in a moment."""
 
 
 @dataclass(frozen=True)
@@ -147,12 +161,25 @@ class Osm:
         self._session = session
         self._server = server
 
-    async def _async_ask(self, query: str) -> list[dict[str, Any]]:
+    async def _async_ask(self, query: str, pauses: tuple[float, ...] = ()) -> list[dict[str, Any]]:
+        """Ask, and again after each of these pauses while the server is busy."""
+        try:
+            async with asyncio.timeout(TIMEOUT):
+                for pause in pauses:
+                    try:
+                        return await self._async_ask_once(query)
+                    except OsmBusy:
+                        await asyncio.sleep(pause)
+                return await self._async_ask_once(query)
+        except TimeoutError:
+            raise OsmError("no answer in time") from None
+
+    async def _async_ask_once(self, query: str) -> list[dict[str, Any]]:
         # The address may hold a personal key, the question where the home is: neither goes into an error.
         try:
-            async with self._session.post(
-                self._server, data={"data": query}, headers=HEADERS, timeout=TIMEOUT
-            ) as answer:
+            async with self._session.post(self._server, data={"data": query}, headers=HEADERS) as answer:
+                if answer.status in BUSY:
+                    raise OsmBusy(f"HTTP {answer.status}")
                 if answer.status != 200:
                     raise OsmError(f"HTTP {answer.status}")
                 body = bytearray()
@@ -160,8 +187,8 @@ class Osm:
                     body += chunk
                     if len(body) > MAX_JSON:
                         raise OsmError("the answer is too large")
-        except TimeoutError:
-            raise OsmError("no answer in time") from None
+        except (aiohttp.ClientConnectionError, aiohttp.ClientPayloadError) as err:
+            raise OsmBusy(type(err).__name__) from None
         except (aiohttp.ClientError, ValueError) as err:
             raise OsmError(type(err).__name__) from None
         try:
@@ -177,7 +204,7 @@ class Osm:
 
     async def async_around(self, home: tuple[float, float], radius: float, kind: str | None, words: str) -> list[Found]:
         """The shops around a place."""
-        answer = await self._async_ask(search_query(home, radius, kind))
+        answer = await self._async_ask(search_query(home, radius, kind), PAUSES)
         return read_found(answer, home, radius, kind, words)
 
     async def async_hours(self, ids: list[str]) -> dict[str, str]:
