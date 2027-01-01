@@ -6,7 +6,7 @@
  * shutters go up and down with them.
  */
 
-export const SHOP_HOURS_CARD_VERSION = '1.2.0';
+export const SHOP_HOURS_CARD_VERSION = '1.2.1';
 
 // mdi icon paths: the cards draw their icons themselves.
 export const ICONS = {

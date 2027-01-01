@@ -116,6 +116,24 @@ async def test_the_hours_are_read_again_once_a_week(hass: HomeAssistant, server,
     assert len(server.asked) == 1
 
 
+async def test_a_phone_number_never_asked_is_asked_once(hass: HomeAssistant, server, freezer) -> None:
+    # Two shops added before 1.2.0, one of them gone from the map since
+    old = {"follow": True, "kind": "pharmacy"}
+    entry = entry_of(
+        subentry("a", "Pharmacie", WEEK, osm="node/1", **old), subentry("b", "Partie", WEEK, osm="node/99", **old)
+    )
+    await setup(hass, entry)
+    await clock(hass, freezer, "2027-01-09T18:36:30+01:00")
+    assert server.asked == ["[out:json][timeout:25];(node(id:1,99););out tags;"]
+    assert [entry.subentries[key].data["phone"] for key in "ab"] == [PHONE, ""]
+    # Not asked again before the next week, a restart included
+    await hass.config_entries.async_reload(entry.entry_id)
+    await clock(hass, freezer, "2027-01-15T18:35:00+01:00")
+    assert len(server.asked) == 1
+    await clock(hass, freezer, "2027-01-16T18:37:00+01:00")
+    assert len(server.asked) == 2
+
+
 @pytest.mark.parametrize("hours", ["sunrise-sunset", None])
 async def test_hours_gone_or_not_understood_are_kept(hass: HomeAssistant, server, freezer, hours) -> None:
     server.elements = [{"type": "node", "id": 1, "tags": {"opening_hours": hours} if hours else {"phone": ""}}]

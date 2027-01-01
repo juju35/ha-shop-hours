@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "shop_hours"
-VERSION: Final = "1.2.0"
+VERSION: Final = "1.2.1"
 
 SUBENTRY_SHOP: Final = "shop"
 
