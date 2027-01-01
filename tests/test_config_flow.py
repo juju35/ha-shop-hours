@@ -82,11 +82,12 @@ async def test_a_shop_found(hass: HomeAssistant, server) -> None:
     assert result["errors"] == {"base": "nothing_found"}
 
 
-async def test_no_answer_is_told(hass: HomeAssistant, server) -> None:
+async def test_no_answer_is_told(hass: HomeAssistant, server, caplog) -> None:
     await setup(hass, entry_of())
     server.status = 504
     result = await go_on(hass, await begin(hass, "search"), {"kind": "bakery", "radius": 3})
     assert result["errors"] == {"base": "cannot_connect"}
+    assert "HTTP 504" in caplog.text
     server.status = 200
     assert (await go_on(hass, result, {"kind": "bakery", "radius": 3}))["step_id"] == "pick"
 

@@ -63,3 +63,26 @@ async def test_answers_that_are_not(hass: HomeAssistant, server) -> None:
             await asked.async_hours(["node/2"])
     with pytest.raises(OsmError):
         await Osm(async_get_clientsession(hass), "http://127.0.0.1:1/?key=secret").async_hours(["node/2"])
+
+
+async def test_a_busy_server_is_asked_again(hass: HomeAssistant, server) -> None:
+    asked = Osm(async_get_clientsession(hass), config_flow.DEFAULT_SERVER)
+    for trouble in ([504], [None], [429, None]):
+        server.trouble, server.asked = list(trouble), []
+        assert await asked.async_around(PLACE, 3, None, "")
+        assert len(server.asked) == len(trouble) + 1
+    # Three questions at most, and one alone when asking again would change nothing
+    for status, questions in ((503, 3), (400, 1)):
+        server.status, server.asked = status, []
+        with pytest.raises(OsmError, match=f"HTTP {status}"):
+            await asked.async_around(PLACE, 3, None, "")
+        assert len(server.asked) == questions
+
+
+async def test_a_question_has_an_end(hass: HomeAssistant, server) -> None:
+    server.status = 503
+    with pytest.MonkeyPatch.context() as patch:
+        # The clock of the tests stands still: only a time already over ends
+        patch.setattr(osm, "TIMEOUT", 0)
+        with pytest.raises(OsmError, match="in time"):
+            await Osm(async_get_clientsession(hass), config_flow.DEFAULT_SERVER).async_around(PLACE, 3, None, "")

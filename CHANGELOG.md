@@ -4,6 +4,8 @@
 
 ### Fixes
 
+- The search for a shop no longer fails now and then with "OpenStreetMap does not answer": when the server is busy or cuts the connection, the question is asked again, twice at most
+- A search that fails writes its reason to the log
 - A shop is no longer taken for a door or a window of the home: its sensor has no `opening` device class any more, so security panels, alarms and cards that look for openings leave it alone. It still reads *Open* or *Closed*
 
 ## 1.0.0 - 2027-01-01

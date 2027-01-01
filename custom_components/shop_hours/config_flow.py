@@ -202,7 +202,7 @@ class ShopFlow(ConfigSubentryFlow):
                     home, user_input[CONF_RADIUS], user_input.get(CONF_KIND), user_input.get(CONF_NAME, "")
                 )
             except OsmError as err:
-                _LOGGER.debug("OpenStreetMap: %s", err)
+                _LOGGER.warning("The search on OpenStreetMap failed: %s", err)
                 errors["base"] = "cannot_connect"
             else:
                 known = {shop.data.get(CONF_OSM) for shop in entry.subentries.values()}
