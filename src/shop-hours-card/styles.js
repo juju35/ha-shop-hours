@@ -160,7 +160,7 @@ export const BASE_STYLE = `
            overflow: auto; box-sizing: border-box; border-radius: 14px; padding: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.35);
            display: flex; flex-direction: column; gap: 12px; }
   /* A folded mini card or a card with little to show would cut the popup: it grows while the popup is open. */
-  ha-card.pop { min-height: 500px; }
+  ha-card.pop { min-height: 524px; }
   .mhead { display: flex; align-items: center; gap: 12px; }
   .mhead > div { flex: 1 1 auto; min-width: 0; }
   .mhead h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
