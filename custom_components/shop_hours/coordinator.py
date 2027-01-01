@@ -22,6 +22,7 @@ from .const import (
     CONF_HOURS,
     CONF_NOTICE,
     CONF_OSM,
+    CONF_PHONE,
     CONF_PROVINCE,
     CONF_SERVER,
     DEFAULT_NOTICE,
@@ -194,10 +195,16 @@ class ShopHours:
         self._read_later(READ_EVERY)
         # Each change loads the place again (the update listener of the entry)
         for one, subentry in followed.items():
-            if (hours := read.get(one)) and hours != subentry.data[CONF_HOURS] and understood(hours):
-                self.hass.config_entries.async_update_subentry(
-                    self.entry, subentry, data={**subentry.data, CONF_HOURS: hours}
-                )
+            if not (found := read.get(one)):
+                continue
+            data = dict(subentry.data)
+            if understood(found.hours):
+                data[CONF_HOURS] = found.hours
+            # One typed by hand stays until the map has one
+            if found.phone:
+                data[CONF_PHONE] = found.phone
+            if data != subentry.data:
+                self.hass.config_entries.async_update_subentry(self.entry, subentry, data=data)
 
 
 def understood(hours: str) -> bool:

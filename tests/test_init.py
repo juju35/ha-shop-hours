@@ -14,12 +14,14 @@ from pytest_homeassistant_custom_component.common import async_fire_time_changed
 from custom_components.shop_hours.coordinator import store_of
 from custom_components.shop_hours.diagnostics import async_get_config_entry_diagnostics
 
-from .common import HOME, WEEK, entry_of, setup, subentry
+from .common import HOME, PHONE, WEEK, entry_of, setup, subentry
 
 
 def pharmacy() -> ConfigSubentry:
     """A shop of OpenStreetMap, whose hours are followed."""
-    return subentry("a", "Pharmacie", WEEK, kind="pharmacy", osm="node/1", follow=True, distance=334)
+    return subentry(
+        "a", "Pharmacie", WEEK, kind="pharmacy", osm="node/1", follow=True, distance=334, phone="0199005678"
+    )
 
 
 def bakery() -> ConfigSubentry:
@@ -107,6 +109,7 @@ async def test_the_hours_are_read_again_once_a_week(hass: HomeAssistant, server,
     await clock(hass, freezer, "2027-01-16T18:35:30+01:00")
     assert server.asked == ["[out:json][timeout:25];(node(id:1););out tags;"]
     assert entry.subentries["a"].data["hours"] == f"{WEEK}; PH off"
+    assert hass.states.get("binary_sensor.pharmacie").attributes["phone"] == PHONE
     assert await store_of(hass, "home").async_load()
     # Loaded again since: the week to wait goes on
     await clock(hass, freezer, "2027-01-20T18:35:30+01:00")
@@ -115,12 +118,12 @@ async def test_the_hours_are_read_again_once_a_week(hass: HomeAssistant, server,
 
 @pytest.mark.parametrize("hours", ["sunrise-sunset", None])
 async def test_hours_gone_or_not_understood_are_kept(hass: HomeAssistant, server, freezer, hours) -> None:
-    server.elements = [{"type": "node", "id": 1, "tags": {"opening_hours": hours} if hours else {}}]
+    server.elements = [{"type": "node", "id": 1, "tags": {"opening_hours": hours} if hours else {"phone": ""}}]
     entry = entry_of(pharmacy())
     await setup(hass, entry)
     await clock(hass, freezer, "2027-01-16T18:35:30+01:00")
     assert len(server.asked) == 1
-    assert entry.subentries["a"].data["hours"] == WEEK
+    assert (entry.subentries["a"].data["hours"], entry.subentries["a"].data["phone"]) == (WEEK, "0199005678")
 
 
 async def test_no_answer_is_asked_again_later(hass: HomeAssistant, server, freezer) -> None:
@@ -152,7 +155,7 @@ async def test_the_diagnostics_do_not_tell_where_the_home_is(hass: HomeAssistant
     await setup(hass, entry)
     told = await async_get_config_entry_diagnostics(hass, entry)
     assert (told["own_server"], told["shops"][0]["hours"]) == (True, WEEK)
-    for secret in ("secret", "Pharmacie", "node/1", "334", str(HOME["latitude"])[:5]):
+    for secret in ("secret", "Pharmacie", "node/1", "334", "0199005678", str(HOME["latitude"])[:5]):
         assert secret not in str(told)
 
 

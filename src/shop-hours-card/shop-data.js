@@ -34,8 +34,16 @@ export const shopOf = (hass, id, now) => {
     id, gone, open, change, soon, week,
     name: device?.name_by_user || device?.name || a.friendly_name || id,
     kind: KINDS.includes(a.kind) ? a.kind : "other",
+    phone: typeof a.phone === "string" ? a.phone : "",
     level: gone ? "na" : open ? (soon ? "warn" : "ok") : "na",
   };
+};
+
+/** What to dial for a number as it is written: "+33 (0)2 99 …, ext. 5" is "+33299…". Nothing when it holds none. */
+export const dialled = (phone) => {
+  const written = String(phone ?? "").trim().match(/^\+?[\d\s()./-]+/)?.[0] ?? "";
+  const digits = (written.startsWith("+") ? written.replace("(0)", "") : written).replace(/\D/g, "");
+  return digits.length > 1 ? (written.startsWith("+") ? "+" : "") + digits : "";
 };
 
 // Open ones first, the first to close on top; then the closed ones, the first to open on top.

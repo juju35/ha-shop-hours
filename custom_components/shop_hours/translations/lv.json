@@ -64,6 +64,7 @@
             "name": "Nosaukums",
             "kind": "Veids",
             "hours": "Darba laiks",
+            "phone": "Tālrunis",
             "follow": "Sekot OpenStreetMap",
             "closed_on_holidays": "Slēgts svētku dienās",
             "exceptions": "Īpašas dienas"
@@ -81,6 +82,7 @@
             "name": "Nosaukums",
             "kind": "Veids",
             "hours": "Darba laiks",
+            "phone": "Tālrunis",
             "follow": "Sekot OpenStreetMap",
             "closed_on_holidays": "Slēgts svētku dienās",
             "exceptions": "Īpašas dienas"

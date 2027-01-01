@@ -64,6 +64,7 @@
             "name": "Назив",
             "kind": "Врста",
             "hours": "Радно време",
+            "phone": "Телефон",
             "follow": "Прати OpenStreetMap",
             "closed_on_holidays": "Затворено празницима",
             "exceptions": "Посебни дани"
@@ -81,6 +82,7 @@
             "name": "Назив",
             "kind": "Врста",
             "hours": "Радно време",
+            "phone": "Телефон",
             "follow": "Прати OpenStreetMap",
             "closed_on_holidays": "Затворено празницима",
             "exceptions": "Посебни дани"

@@ -43,6 +43,7 @@ from .const import (
     CONF_KIND,
     CONF_NOTICE,
     CONF_OSM,
+    CONF_PHONE,
     CONF_PROVINCE,
     CONF_RADIUS,
     CONF_SERVER,
@@ -246,6 +247,7 @@ class ShopFlow(ConfigSubentryFlow):
                 CONF_NAME: shop.name,
                 CONF_KIND: shop.kind,
                 CONF_HOURS: shop.hours,
+                CONF_PHONE: shop.phone,
                 CONF_OSM: shop.id,
                 CONF_DISTANCE: shop.metres,
                 CONF_FOLLOW: True,
@@ -269,6 +271,7 @@ class ShopFlow(ConfigSubentryFlow):
             vol.Required(CONF_NAME): TextSelector(),
             vol.Required(CONF_KIND): KIND_SELECTOR,
             vol.Required(CONF_HOURS): TextSelector(TextSelectorConfig(multiline=True)),
+            vol.Optional(CONF_PHONE): TextSelector(TextSelectorConfig(type=TextSelectorType.TEL)),
         }
         if known.get(CONF_OSM):
             fields[vol.Required(CONF_FOLLOW)] = BooleanSelector()
@@ -304,12 +307,14 @@ def _data(shop: dict[str, Any], known: dict[str, Any]) -> tuple[str, dict[str, A
     data |= {
         CONF_KIND: shop[CONF_KIND],
         CONF_HOURS: " ".join(shop[CONF_HOURS].split()),
+        CONF_PHONE: shop.get(CONF_PHONE, "").strip(),
         CONF_HOLIDAYS_CLOSED: shop[CONF_HOLIDAYS_CLOSED],
         CONF_EXCEPTIONS: sorted(line.strip() for line in shop.get(CONF_EXCEPTIONS, ()) if line.strip()),
     }
     if known.get(CONF_OSM):
-        # Hours corrected by hand would be lost at the next reading
+        # Hours or a phone number corrected by hand would be lost at the next reading; a number the map has not is kept
         same = data[CONF_HOURS] == " ".join(known[CONF_HOURS].split())
+        same = same and (known.get(CONF_PHONE) or data[CONF_PHONE]) == data[CONF_PHONE]
         turned_on = shop[CONF_FOLLOW] and not known.get(CONF_FOLLOW)
         data[CONF_FOLLOW] = shop[CONF_FOLLOW] and (same or turned_on)
     return shop[CONF_NAME].strip() or known.get(CONF_NAME, "?"), data

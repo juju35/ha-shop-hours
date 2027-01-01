@@ -64,6 +64,7 @@
             "name": "Όνομα",
             "kind": "Είδος",
             "hours": "Ωράριο λειτουργίας",
+            "phone": "Τηλέφωνο",
             "follow": "Παρακολούθηση του OpenStreetMap",
             "closed_on_holidays": "Κλειστό τις αργίες",
             "exceptions": "Ιδιαίτερες ημέρες"
@@ -81,6 +82,7 @@
             "name": "Όνομα",
             "kind": "Είδος",
             "hours": "Ωράριο λειτουργίας",
+            "phone": "Τηλέφωνο",
             "follow": "Παρακολούθηση του OpenStreetMap",
             "closed_on_holidays": "Κλειστό τις αργίες",
             "exceptions": "Ιδιαίτερες ημέρες"

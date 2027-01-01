@@ -64,6 +64,7 @@
             "name": "Nome",
             "kind": "Tipo",
             "hours": "Horário de funcionamento",
+            "phone": "Telefone",
             "follow": "Seguir o OpenStreetMap",
             "closed_on_holidays": "Fechada nos feriados",
             "exceptions": "Dias especiais"
@@ -81,6 +82,7 @@
             "name": "Nome",
             "kind": "Tipo",
             "hours": "Horário de funcionamento",
+            "phone": "Telefone",
             "follow": "Seguir o OpenStreetMap",
             "closed_on_holidays": "Fechada nos feriados",
             "exceptions": "Dias especiais"

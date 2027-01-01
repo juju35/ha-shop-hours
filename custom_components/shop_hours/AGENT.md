@@ -30,6 +30,8 @@ custom_components/shop_hours/
 - Times past midnight go beyond 24 hours ("26:00") and belong to the day they start on.
 - The next change is worked out again only when it is reached or when the day changes.
 - `requirements` takes a range for `holidays`: Home Assistant pins an exact version of it itself.
+- The weekly reading takes the phone number with the hours, in the same question; it never erases one. A shop added before
+  1.2.0 waits for it: no question of its own.
 - A new kind needs its tags in `KINDS` of `osm.py`, its name in every translation (integration and cards), its icon in
   `core.js` and its front in `scene-art.js` (tests check them).
 - The errors of aiohttp hold the address asked, which may hold a key: `osm.py` replaces them (`from None`).

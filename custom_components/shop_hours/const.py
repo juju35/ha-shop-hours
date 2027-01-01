@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "shop_hours"
-VERSION: Final = "1.1.0"
+VERSION: Final = "1.2.0"
 
 SUBENTRY_SHOP: Final = "shop"
 
@@ -22,6 +22,7 @@ DEFAULT_SERVER: Final = "https://overpass.private.coffee/api/interpreter"
 # Of a shop.
 CONF_KIND: Final = "kind"
 CONF_HOURS: Final = "hours"
+CONF_PHONE: Final = "phone"
 CONF_EXCEPTIONS: Final = "exceptions"
 CONF_HOLIDAYS_CLOSED: Final = "closed_on_holidays"
 CONF_OSM: Final = "osm"

@@ -64,6 +64,7 @@
             "name": "Name",
             "kind": "Kind",
             "hours": "Opening hours",
+            "phone": "Phone",
             "follow": "Keep up with OpenStreetMap",
             "closed_on_holidays": "Closed on public holidays",
             "exceptions": "Unusual days"
@@ -81,6 +82,7 @@
             "name": "Name",
             "kind": "Kind",
             "hours": "Opening hours",
+            "phone": "Phone",
             "follow": "Keep up with OpenStreetMap",
             "closed_on_holidays": "Closed on public holidays",
             "exceptions": "Unusual days"

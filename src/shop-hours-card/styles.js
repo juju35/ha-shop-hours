@@ -15,7 +15,7 @@ export const COMMON_STYLE = `
   .icon { width: 20px; height: 20px; fill: currentColor; flex: none; display: block; }
   ha-icon { --mdc-icon-size: 20px; flex: none; }
   button { all: unset; box-sizing: border-box; cursor: pointer; }
-  button:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
   /* --c is a state's colour, --ct the same made readable as a text. */
   .s-ok { --c: var(--cc-ok); } .s-warn { --c: var(--cc-warn); } .s-alert { --c: var(--cc-alert); } .s-info { --c: var(--cc-info); }
   .s-sleep { --c: var(--cc-sleep); } .s-teal { --c: var(--cc-teal); } .s-na { --c: var(--cc-idle); }
@@ -131,7 +131,7 @@ export const BASE_STYLE = `
   .content { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
   .one { box-sizing: border-box; padding: 10px 12px; }
   .tile { display: flex; flex-direction: column; min-width: 0; width: 100%; box-sizing: border-box; padding: 12px; border-radius: 10px; background: var(--cc-tile); }
-  button.tile:hover { background: color-mix(in srgb, var(--c) 10%, var(--cc-tile)); }
+  button.tile:hover, a.tile:hover { background: color-mix(in srgb, var(--c) 10%, var(--cc-tile)); }
   /* What matters now is outlined. */
   .tile.hot { box-shadow: inset 0 0 0 1.5px var(--c); background: color-mix(in srgb, var(--c) 9%, var(--cc-tile)); }
   .ci { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--ct); background: color-mix(in srgb, var(--c) 17%, transparent); }
@@ -160,7 +160,7 @@ export const BASE_STYLE = `
            overflow: auto; box-sizing: border-box; border-radius: 14px; padding: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.35);
            display: flex; flex-direction: column; gap: 12px; }
   /* A folded mini card or a card with little to show would cut the popup: it grows while the popup is open. */
-  ha-card.pop { min-height: 440px; }
+  ha-card.pop { min-height: 500px; }
   .mhead { display: flex; align-items: center; gap: 12px; }
   .mhead > div { flex: 1 1 auto; min-width: 0; }
   .mhead h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
@@ -178,8 +178,8 @@ export const CARD_STYLE = `
   .axis .now { font-weight: 700; color: color-mix(in srgb, var(--cc-info) 65%, var(--primary-text-color, #212121)); }
   @container (max-width: 439px) { .axis .near { display: none; } }
   @container (max-width: 359px) { .axis .mid { display: none; } }
-  button.add { flex-direction: row; align-items: center; justify-content: center; gap: 8px; font-size: 14px; line-height: 18px; font-weight: 500; text-align: center; color: var(--ct); }
-  .add span { min-width: 0; overflow-wrap: anywhere; }
+  .act { flex-direction: row; padding: 10px 12px; align-items: center; justify-content: center; gap: 8px; font-size: 14px; line-height: 18px; font-weight: 500; text-align: center; text-decoration: none; color: var(--ct); }
+  .act span { min-width: 0; overflow-wrap: anywhere; }
   button.shop { gap: 7px; padding: 9px 12px 11px; text-align: start; }
   .shop .top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
   .shop .top > .icon { color: var(--ct); }

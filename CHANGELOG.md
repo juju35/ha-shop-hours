@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 - 2027-01-01
+
+### Features
+
+- **The phone number of a shop**, called at a tap on its week: taken from OpenStreetMap when it is there, or typed in the settings of the shop. It is an attribute of the sensor too (`phone`). The shops already added get theirs at the next weekly reading
+
 ## 1.1.0 - 2027-01-01
 
 ### Features

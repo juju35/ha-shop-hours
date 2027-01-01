@@ -64,6 +64,7 @@
             "name": "Naziv",
             "kind": "Vrsta",
             "hours": "Radno vreme",
+            "phone": "Telefon",
             "follow": "Prati OpenStreetMap",
             "closed_on_holidays": "Zatvoreno praznicima",
             "exceptions": "Posebni dani"
@@ -81,6 +82,7 @@
             "name": "Naziv",
             "kind": "Vrsta",
             "hours": "Radno vreme",
+            "phone": "Telefon",
             "follow": "Prati OpenStreetMap",
             "closed_on_holidays": "Zatvoreno praznicima",
             "exceptions": "Posebni dani"

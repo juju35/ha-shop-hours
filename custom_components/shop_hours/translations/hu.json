@@ -64,6 +64,7 @@
             "name": "Név",
             "kind": "Típus",
             "hours": "Nyitvatartás",
+            "phone": "Telefon",
             "follow": "OpenStreetMap követése",
             "closed_on_holidays": "Munkaszüneti napokon zárva",
             "exceptions": "Különleges napok"
@@ -81,6 +82,7 @@
             "name": "Név",
             "kind": "Típus",
             "hours": "Nyitvatartás",
+            "phone": "Telefon",
             "follow": "OpenStreetMap követése",
             "closed_on_holidays": "Munkaszüneti napokon zárva",
             "exceptions": "Különleges napok"

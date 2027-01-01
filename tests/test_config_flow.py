@@ -8,7 +8,7 @@ from homeassistant.data_entry_flow import FlowResultType
 
 from custom_components.shop_hours.const import DOMAIN
 
-from .common import HOME, WEEK, entry_of, setup, subentry
+from .common import HOME, PHONE, WEEK, entry_of, setup, subentry
 
 
 def place(name: str = "Chez nous", **more: float) -> dict:
@@ -72,11 +72,13 @@ async def test_a_shop_found(hass: HomeAssistant, server) -> None:
     result = await go_on(hass, result, {"shop": "node/1"})
     known = suggested(result)
     assert (known["name"], known["kind"], known["hours"]) == ("Pharmacie Centrale", "pharmacy", f"{WEEK}; PH off")
-    result = await go_on(hass, result, details(hours=known["hours"], follow=True))
+    assert known["phone"] == PHONE
+    result = await go_on(hass, result, details(hours=known["hours"], phone=PHONE, follow=True))
     assert result["type"] is FlowResultType.CREATE_ENTRY
     (shop,) = entry.subentries.values()
     assert (shop.unique_id, shop.data["follow"], shop.data["distance"]) == ("node/1", True, 334)
     assert hass.states.get("binary_sensor.pharmacie").state == "on"
+    assert hass.states.get("binary_sensor.pharmacie").attributes["phone"] == PHONE
     # Already there: no longer offered
     result = await go_on(hass, await begin(hass, "search"), {"name": "pharmacie", "radius": 3})
     assert result["errors"] == {"base": "nothing_found"}
@@ -102,6 +104,20 @@ async def test_hours_corrected_are_no_longer_followed(hass: HomeAssistant, serve
     await go_on(hass, result, details(hours="08:00-20:00", follow=True))
     (shop,) = entry.subentries.values()
     assert shop.data["follow"] is False
+
+
+async def test_a_phone_number_added_is_kept_one_corrected_is_no_longer_followed(hass: HomeAssistant, server) -> None:
+    entry = entry_of()
+    await setup(hass, entry)
+    for kind, one, hours, followed in (
+        ("bakery", "node/2", "Tu-Su 07:00-13:00,15:00-19:30", True),
+        ("pharmacy", "node/1", f"{WEEK}; PH off", False),
+    ):
+        result = await go_on(hass, await begin(hass, "search"), {"kind": kind, "radius": 3})
+        result = await go_on(hass, result, {"shop": one})
+        await go_on(hass, result, details(name=kind, hours=hours, phone=" 0199005678 ", follow=True))
+        (shop,) = [shop for shop in entry.subentries.values() if shop.unique_id == one]
+        assert (shop.data["phone"], shop.data["follow"]) == ("0199005678", followed)
 
 
 async def test_a_shop_typed_then_changed(hass: HomeAssistant) -> None:
