@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Obchody kolem místa",
+        "description": "Váš domov nebo jiné místo. Poté přidejte obchody jeden po druhém ze stránky integrace.",
+        "data": {
+          "name": "Název",
+          "location": "Místo"
+        }
+      },
+      "reconfigure": {
+        "title": "Jiné místo",
+        "description": "Již přidané obchody se nemění: místo slouží pro další hledání.",
+        "data": {
+          "name": "Název",
+          "location": "Místo"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Toto místo je již nastaveno.",
+      "reconfigure_successful": "Místo bylo změněno."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Obchod",
+      "initiate_flow": {
+        "user": "Přidat obchod",
+        "reconfigure": "Změnit obchod"
+      },
+      "step": {
+        "user": {
+          "title": "Přidat obchod",
+          "menu_options": {
+            "search": "Najít na OpenStreetMap",
+            "details": "Zadat otevírací dobu"
+          }
+        },
+        "search": {
+          "title": "Najít obchod",
+          "description": "Najdou se jen obchody, jejichž otevírací doba je na OpenStreetMap. Místo se odesílá zaokrouhlené asi na kilometr.",
+          "data": {
+            "kind": "Druh",
+            "name": "Název",
+            "radius": "Vzdálenost"
+          },
+          "data_description": {
+            "kind": "Nic nevybráno: všechny.",
+            "name": "Stačí část názvu."
+          }
+        },
+        "pick": {
+          "title": "Který?",
+          "data": {
+            "shop": "Obchod"
+          }
+        },
+        "details": {
+          "title": "Obchod",
+          "data": {
+            "name": "Název",
+            "kind": "Druh",
+            "hours": "Otevírací doba",
+            "follow": "Sledovat OpenStreetMap",
+            "closed_on_holidays": "Zavřeno o svátcích",
+            "exceptions": "Neobvyklé dny"
+          },
+          "data_description": {
+            "hours": "Jak ji zapisuje OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH označuje svátky.",
+            "follow": "Doba se znovu čte jednou týdně. Ta, kterou zde opravíte, zůstane.",
+            "closed_on_holidays": "Když o nich doba výše nic neříká.",
+            "exceptions": "Jeden po druhém: 2027-01-12 ten den zavřeno; 2027-08-01/2027-08-21 zavřeno od jednoho dne do druhého; 2027-12-24 09:00-17:00 jiná doba."
+          }
+        },
+        "reconfigure": {
+          "title": "Změnit obchod",
+          "data": {
+            "name": "Název",
+            "kind": "Druh",
+            "hours": "Otevírací doba",
+            "follow": "Sledovat OpenStreetMap",
+            "closed_on_holidays": "Zavřeno o svátcích",
+            "exceptions": "Neobvyklé dny"
+          },
+          "data_description": {
+            "hours": "Jak ji zapisuje OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH označuje svátky.",
+            "follow": "Doba se znovu čte jednou týdně. Ta, kterou zde opravíte, zůstane.",
+            "closed_on_holidays": "Když o nich doba výše nic neříká.",
+            "exceptions": "Jeden po druhém: 2027-01-12 ten den zavřeno; 2027-08-01/2027-08-21 zavřeno od jednoho dne do druhého; 2027-12-24 09:00-17:00 jiná doba."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap neodpovídá. Zkuste to později nebo zadejte dobu.",
+        "nothing_found": "Nenalezen obchod s otevírací dobou. Hledejte dál nebo ji zadejte.",
+        "invalid_hours": "Této době nerozumíme.",
+        "invalid_exceptions": "Jednomu z těchto dnů nerozumíme."
+      },
+      "abort": {
+        "already_configured": "Tento obchod už existuje.",
+        "reconfigure_successful": "Obchod byl změněn."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Co mají obchody společné",
+        "data": {
+          "notice": "Upozornění před změnou",
+          "country": "Země svátků",
+          "province": "Region",
+          "server": "Server OpenStreetMap"
+        },
+        "data_description": {
+          "notice": "Jak dlouho před otevřením nebo zavřením se to oznámí.",
+          "province": "Pokud má vlastní svátky.",
+          "server": "Adresa serveru Overpass, s vaším klíčem, pokud ho vyžaduje."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "Je potřeba úplná webová adresa."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Otevírací doba",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Otevřel",
+              "closed": "Zavřel",
+              "opening_soon": "Brzy otevírá",
+              "closing_soon": "Brzy zavírá"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Další změna"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Pekárna",
+        "supermarket": "Supermarket",
+        "greengrocer": "Zelenina",
+        "butcher": "Řeznictví",
+        "pharmacy": "Lékárna",
+        "health": "Zdraví",
+        "restaurant": "Restaurace",
+        "cafe": "Kavárna",
+        "hairdresser": "Kadeřnictví",
+        "clothes": "Oblečení",
+        "books": "Knihy",
+        "florist": "Květinářství",
+        "hardware": "Železářství",
+        "post": "Pošta",
+        "bank": "Banka",
+        "recycling": "Sběrný dvůr",
+        "office": "Radnice",
+        "other": "Obchod"
+      }
+    }
+  }
+}

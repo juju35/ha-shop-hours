@@ -1,0 +1,26 @@
+{
+  "domain": "shop_hours",
+  "name": "Shop Hours",
+  "after_dependencies": [
+    "lovelace"
+  ],
+  "categories": [
+    "local_services"
+  ],
+  "codeowners": [
+    "@juju35"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http"
+  ],
+  "documentation": "https://github.com/juju35/ha-shop-hours",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/juju35/ha-shop-hours/issues",
+  "requirements": [
+    "holidays>=0.78,<1"
+  ],
+  "version": "1.0.0"
+}

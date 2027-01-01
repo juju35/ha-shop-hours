@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.0.0 - 2027-01-01
+
+### Features
+
+- First version: which of your shops are open, until when, and when they open again
+- **Shops found around your home** on OpenStreetMap, by kind and by name, or typed by hand; the hours of those found are read again once a week
+- Public holidays of your country and region, and **unusual days** of your own: closed for the holidays, other hours on Christmas Eve
+- For each shop: open or closed, the next change, and an event for automations when it opens, closes, or is about to
+- `custom:shop-hours-card`: the hours of the day of every shop on a bar, with the time it is, and the week of each at a tap
+- `custom:shop-hours-mini-card`: the header alone, with a detail button to the full card
+- Illustrated header: a street with a house for each shop, or the front of a single one; 18 kinds of shops, shutters that go down when they close, by day and by night
+- `animations: false` keeps a card still

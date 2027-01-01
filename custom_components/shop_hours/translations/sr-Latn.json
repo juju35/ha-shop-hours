@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Prodavnice oko mesta",
+        "description": "Vaš dom ili drugo mesto. Zatim dodajte prodavnice jednu po jednu, sa stranice integracije.",
+        "data": {
+          "name": "Naziv",
+          "location": "Mesto"
+        }
+      },
+      "reconfigure": {
+        "title": "Drugo mesto",
+        "description": "Već dodate prodavnice ostaju iste: mesto služi za sledeće pretrage.",
+        "data": {
+          "name": "Naziv",
+          "location": "Mesto"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ovo mesto je već podešeno.",
+      "reconfigure_successful": "Mesto je promenjeno."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Prodavnica",
+      "initiate_flow": {
+        "user": "Dodaj prodavnicu",
+        "reconfigure": "Izmeni prodavnicu"
+      },
+      "step": {
+        "user": {
+          "title": "Dodaj prodavnicu",
+          "menu_options": {
+            "search": "Pronađi na OpenStreetMap",
+            "details": "Unesi radno vreme"
+          }
+        },
+        "search": {
+          "title": "Pronađi prodavnicu",
+          "description": "Pronalaze se samo prodavnice čije je radno vreme na OpenStreetMap. Mesto se šalje zaokruženo na oko jedan kilometar.",
+          "data": {
+            "kind": "Vrsta",
+            "name": "Naziv",
+            "radius": "Udaljenost"
+          },
+          "data_description": {
+            "kind": "Ništa nije izabrano: sve.",
+            "name": "Dovoljan je deo naziva."
+          }
+        },
+        "pick": {
+          "title": "Koja?",
+          "data": {
+            "shop": "Prodavnica"
+          }
+        },
+        "details": {
+          "title": "Prodavnica",
+          "data": {
+            "name": "Naziv",
+            "kind": "Vrsta",
+            "hours": "Radno vreme",
+            "follow": "Prati OpenStreetMap",
+            "closed_on_holidays": "Zatvoreno praznicima",
+            "exceptions": "Posebni dani"
+          },
+          "data_description": {
+            "hours": "Kako ih piše OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH označava praznike.",
+            "follow": "Radno vreme se ponovo čita jednom nedeljno. Ono što ovde ispravite ostaje takvo.",
+            "closed_on_holidays": "Kada gornje radno vreme ništa ne kaže o njima.",
+            "exceptions": "Jedan po jedan: 2027-01-12 zatvoreno tog dana; 2027-08-01/2027-08-21 zatvoreno od jednog do drugog dana; 2027-12-24 09:00-17:00 drugo radno vreme."
+          }
+        },
+        "reconfigure": {
+          "title": "Izmeni prodavnicu",
+          "data": {
+            "name": "Naziv",
+            "kind": "Vrsta",
+            "hours": "Radno vreme",
+            "follow": "Prati OpenStreetMap",
+            "closed_on_holidays": "Zatvoreno praznicima",
+            "exceptions": "Posebni dani"
+          },
+          "data_description": {
+            "hours": "Kako ih piše OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH označava praznike.",
+            "follow": "Radno vreme se ponovo čita jednom nedeljno. Ono što ovde ispravite ostaje takvo.",
+            "closed_on_holidays": "Kada gornje radno vreme ništa ne kaže o njima.",
+            "exceptions": "Jedan po jedan: 2027-01-12 zatvoreno tog dana; 2027-08-01/2027-08-21 zatvoreno od jednog do drugog dana; 2027-12-24 09:00-17:00 drugo radno vreme."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap ne odgovara. Pokušajte kasnije ili unesite radno vreme.",
+        "nothing_found": "Nije pronađena prodavnica sa radnim vremenom. Tražite dalje ili ga unesite.",
+        "invalid_hours": "Ovo radno vreme nije razumljivo.",
+        "invalid_exceptions": "Jedan od ovih dana nije razumljiv."
+      },
+      "abort": {
+        "already_configured": "Ova prodavnica već postoji.",
+        "reconfigure_successful": "Prodavnica je promenjena."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Zajednička podešavanja prodavnica",
+        "data": {
+          "notice": "Najava pre promene",
+          "country": "Država praznika",
+          "province": "Region",
+          "server": "Server OpenStreetMap"
+        },
+        "data_description": {
+          "notice": "Koliko ranije se javlja otvaranje ili zatvaranje.",
+          "province": "Ako ima sopstvene praznike.",
+          "server": "Adresa servera Overpass, sa vašim ključem ako je potreban."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "Potrebna je potpuna veb adresa."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Radno vreme",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Otvoreno",
+              "closed": "Zatvoreno",
+              "opening_soon": "Uskoro se otvara",
+              "closing_soon": "Uskoro se zatvara"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Sledeća promena"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Pekara",
+        "supermarket": "Supermarket",
+        "greengrocer": "Piljara",
+        "butcher": "Mesara",
+        "pharmacy": "Apoteka",
+        "health": "Zdravlje",
+        "restaurant": "Restoran",
+        "cafe": "Kafić",
+        "hairdresser": "Frizer",
+        "clothes": "Odeća",
+        "books": "Knjige",
+        "florist": "Cvećara",
+        "hardware": "Gvožđara",
+        "post": "Pošta",
+        "bank": "Banka",
+        "recycling": "Reciklaža",
+        "office": "Opština",
+        "other": "Prodavnica"
+      }
+    }
+  }
+}

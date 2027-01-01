@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Negozi intorno a un luogo",
+        "description": "Casa tua o un altro luogo. Aggiungi poi i negozi uno a uno, dalla pagina dell'integrazione.",
+        "data": {
+          "name": "Nome",
+          "location": "Luogo"
+        }
+      },
+      "reconfigure": {
+        "title": "Altro luogo",
+        "description": "I negozi già aggiunti non cambiano: il luogo serve per le prossime ricerche.",
+        "data": {
+          "name": "Nome",
+          "location": "Luogo"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Questo luogo è già configurato.",
+      "reconfigure_successful": "Il luogo è stato modificato."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Negozio",
+      "initiate_flow": {
+        "user": "Aggiungi un negozio",
+        "reconfigure": "Modifica il negozio"
+      },
+      "step": {
+        "user": {
+          "title": "Aggiungi un negozio",
+          "menu_options": {
+            "search": "Trovalo su OpenStreetMap",
+            "details": "Scrivi i suoi orari"
+          }
+        },
+        "search": {
+          "title": "Trova un negozio",
+          "description": "Si trovano solo i negozi i cui orari sono su OpenStreetMap. Il luogo è inviato arrotondato a circa un chilometro.",
+          "data": {
+            "kind": "Tipo",
+            "name": "Nome",
+            "radius": "Distanza"
+          },
+          "data_description": {
+            "kind": "Nessuno scelto: tutti.",
+            "name": "Basta una parte del nome."
+          }
+        },
+        "pick": {
+          "title": "Quale?",
+          "data": {
+            "shop": "Negozio"
+          }
+        },
+        "details": {
+          "title": "Negozio",
+          "data": {
+            "name": "Nome",
+            "kind": "Tipo",
+            "hours": "Orari di apertura",
+            "follow": "Segui OpenStreetMap",
+            "closed_on_holidays": "Chiuso nei giorni festivi",
+            "exceptions": "Giorni particolari"
+          },
+          "data_description": {
+            "hours": "Come li scrive OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH indica i giorni festivi.",
+            "follow": "Gli orari sono riletti una volta alla settimana. Quelli corretti qui restano come sono.",
+            "closed_on_holidays": "Quando gli orari qui sopra non ne parlano.",
+            "exceptions": "Uno a uno: 2027-01-12 chiuso quel giorno; 2027-08-01/2027-08-21 chiuso da un giorno all'altro; 2027-12-24 09:00-17:00 altri orari."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifica il negozio",
+          "data": {
+            "name": "Nome",
+            "kind": "Tipo",
+            "hours": "Orari di apertura",
+            "follow": "Segui OpenStreetMap",
+            "closed_on_holidays": "Chiuso nei giorni festivi",
+            "exceptions": "Giorni particolari"
+          },
+          "data_description": {
+            "hours": "Come li scrive OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH indica i giorni festivi.",
+            "follow": "Gli orari sono riletti una volta alla settimana. Quelli corretti qui restano come sono.",
+            "closed_on_holidays": "Quando gli orari qui sopra non ne parlano.",
+            "exceptions": "Uno a uno: 2027-01-12 chiuso quel giorno; 2027-08-01/2027-08-21 chiuso da un giorno all'altro; 2027-12-24 09:00-17:00 altri orari."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap non risponde. Riprova più tardi o scrivi gli orari.",
+        "nothing_found": "Nessun negozio trovato con i suoi orari. Cerca più lontano o scrivili.",
+        "invalid_hours": "Questi orari non sono comprensibili.",
+        "invalid_exceptions": "Uno di questi giorni non è comprensibile."
+      },
+      "abort": {
+        "already_configured": "Questo negozio c'è già.",
+        "reconfigure_successful": "Il negozio è stato modificato."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ciò che i negozi condividono",
+        "data": {
+          "notice": "Preavviso prima di un cambio",
+          "country": "Paese dei giorni festivi",
+          "province": "Regione",
+          "server": "Server OpenStreetMap"
+        },
+        "data_description": {
+          "notice": "Quanto tempo prima dell'apertura o della chiusura avvisare.",
+          "province": "Quando ha giorni festivi propri.",
+          "server": "L'indirizzo di un server Overpass, con la tua chiave se ne serve una."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "Serve un indirizzo web completo."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Orari di apertura",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Aperto",
+              "closed": "Chiuso",
+              "opening_soon": "Apre a breve",
+              "closing_soon": "Chiude a breve"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Prossimo cambio"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Panetteria",
+        "supermarket": "Supermercato",
+        "greengrocer": "Ortofrutta",
+        "butcher": "Macelleria",
+        "pharmacy": "Farmacia",
+        "health": "Salute",
+        "restaurant": "Ristorante",
+        "cafe": "Bar",
+        "hairdresser": "Parrucchiere",
+        "clothes": "Abbigliamento",
+        "books": "Libreria",
+        "florist": "Fiorista",
+        "hardware": "Ferramenta",
+        "post": "Posta",
+        "bank": "Banca",
+        "recycling": "Ecocentro",
+        "office": "Municipio",
+        "other": "Negozio"
+      }
+    }
+  }
+}

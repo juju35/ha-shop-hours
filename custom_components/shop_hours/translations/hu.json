@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Üzletek egy hely körül",
+        "description": "Az otthona vagy egy másik hely. Ezután adja hozzá az üzleteket egyenként az integráció oldalán.",
+        "data": {
+          "name": "Név",
+          "location": "Hely"
+        }
+      },
+      "reconfigure": {
+        "title": "Másik hely",
+        "description": "A már hozzáadott üzletek nem változnak: a hely a következő keresésekhez kell.",
+        "data": {
+          "name": "Név",
+          "location": "Hely"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Ez a hely már be van állítva.",
+      "reconfigure_successful": "A hely megváltozott."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Üzlet",
+      "initiate_flow": {
+        "user": "Üzlet hozzáadása",
+        "reconfigure": "Üzlet módosítása"
+      },
+      "step": {
+        "user": {
+          "title": "Üzlet hozzáadása",
+          "menu_options": {
+            "search": "Keresés az OpenStreetMapen",
+            "details": "Nyitvatartás beírása"
+          }
+        },
+        "search": {
+          "title": "Üzlet keresése",
+          "description": "Csak azok az üzletek találhatók meg, amelyek nyitvatartása szerepel az OpenStreetMapen. A hely körülbelül egy kilométerre kerekítve kerül elküldésre.",
+          "data": {
+            "kind": "Típus",
+            "name": "Név",
+            "radius": "Távolság"
+          },
+          "data_description": {
+            "kind": "Ha nincs választva: mind.",
+            "name": "A név egy része is elég."
+          }
+        },
+        "pick": {
+          "title": "Melyik?",
+          "data": {
+            "shop": "Üzlet"
+          }
+        },
+        "details": {
+          "title": "Üzlet",
+          "data": {
+            "name": "Név",
+            "kind": "Típus",
+            "hours": "Nyitvatartás",
+            "follow": "OpenStreetMap követése",
+            "closed_on_holidays": "Munkaszüneti napokon zárva",
+            "exceptions": "Különleges napok"
+          },
+          "data_description": {
+            "hours": "Ahogy az OpenStreetMap írja: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. A PH a munkaszüneti napokat jelöli.",
+            "follow": "A nyitvatartást hetente egyszer újraolvassa. Az itt javított megmarad.",
+            "closed_on_holidays": "Ha a fenti nyitvatartás nem szól róluk.",
+            "exceptions": "Egyenként: 2027-01-12 aznap zárva; 2027-08-01/2027-08-21 a két nap között zárva; 2027-12-24 09:00-17:00 más nyitvatartás."
+          }
+        },
+        "reconfigure": {
+          "title": "Üzlet módosítása",
+          "data": {
+            "name": "Név",
+            "kind": "Típus",
+            "hours": "Nyitvatartás",
+            "follow": "OpenStreetMap követése",
+            "closed_on_holidays": "Munkaszüneti napokon zárva",
+            "exceptions": "Különleges napok"
+          },
+          "data_description": {
+            "hours": "Ahogy az OpenStreetMap írja: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. A PH a munkaszüneti napokat jelöli.",
+            "follow": "A nyitvatartást hetente egyszer újraolvassa. Az itt javított megmarad.",
+            "closed_on_holidays": "Ha a fenti nyitvatartás nem szól róluk.",
+            "exceptions": "Egyenként: 2027-01-12 aznap zárva; 2027-08-01/2027-08-21 a két nap között zárva; 2027-12-24 09:00-17:00 más nyitvatartás."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "Az OpenStreetMap nem válaszol. Próbálja később, vagy írja be a nyitvatartást.",
+        "nothing_found": "Nem található üzlet nyitvatartással. Keressen távolabb, vagy írja be.",
+        "invalid_hours": "Ez a nyitvatartás nem értelmezhető.",
+        "invalid_exceptions": "Az egyik nap nem értelmezhető."
+      },
+      "abort": {
+        "already_configured": "Ez az üzlet már szerepel.",
+        "reconfigure_successful": "Az üzlet módosult."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Az üzletek közös beállításai",
+        "data": {
+          "notice": "Előrejelzés változás előtt",
+          "country": "A munkaszüneti napok országa",
+          "province": "Régió",
+          "server": "OpenStreetMap-kiszolgáló"
+        },
+        "data_description": {
+          "notice": "Mennyivel nyitás vagy zárás előtt jelezzen.",
+          "province": "Ha saját munkaszüneti napjai vannak.",
+          "server": "Egy Overpass-kiszolgáló címe, a kulcsával, ha szükséges."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "Teljes webcím szükséges."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Nyitvatartás",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Kinyitott",
+              "closed": "Bezárt",
+              "opening_soon": "Hamarosan nyit",
+              "closing_soon": "Hamarosan zár"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Következő változás"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Pékség",
+        "supermarket": "Szupermarket",
+        "greengrocer": "Zöldséges",
+        "butcher": "Hentes",
+        "pharmacy": "Gyógyszertár",
+        "health": "Egészség",
+        "restaurant": "Étterem",
+        "cafe": "Kávézó",
+        "hairdresser": "Fodrász",
+        "clothes": "Ruházat",
+        "books": "Könyvek",
+        "florist": "Virágbolt",
+        "hardware": "Barkács",
+        "post": "Posta",
+        "bank": "Bank",
+        "recycling": "Hulladékudvar",
+        "office": "Városháza",
+        "other": "Üzlet"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Shop Hours",
+  "content_in_root": false,
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "shop_hours.zip",
+  "homeassistant": "2025.8.0"
+}

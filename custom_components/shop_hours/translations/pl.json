@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sklepy w okolicy miejsca",
+        "description": "Twój dom lub inne miejsce. Potem dodaj sklepy jeden po drugim na stronie integracji.",
+        "data": {
+          "name": "Nazwa",
+          "location": "Miejsce"
+        }
+      },
+      "reconfigure": {
+        "title": "Inne miejsce",
+        "description": "Dodane już sklepy pozostają bez zmian: miejsce służy do kolejnych wyszukiwań.",
+        "data": {
+          "name": "Nazwa",
+          "location": "Miejsce"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "To miejsce jest już skonfigurowane.",
+      "reconfigure_successful": "Miejsce zostało zmienione."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Sklep",
+      "initiate_flow": {
+        "user": "Dodaj sklep",
+        "reconfigure": "Zmień sklep"
+      },
+      "step": {
+        "user": {
+          "title": "Dodaj sklep",
+          "menu_options": {
+            "search": "Znajdź w OpenStreetMap",
+            "details": "Wpisz godziny otwarcia"
+          }
+        },
+        "search": {
+          "title": "Znajdź sklep",
+          "description": "Znajdowane są tylko sklepy, których godziny otwarcia są w OpenStreetMap. Miejsce jest wysyłane z dokładnością do około kilometra.",
+          "data": {
+            "kind": "Rodzaj",
+            "name": "Nazwa",
+            "radius": "Odległość"
+          },
+          "data_description": {
+            "kind": "Nic nie wybrano: wszystkie.",
+            "name": "Wystarczy część nazwy."
+          }
+        },
+        "pick": {
+          "title": "Który?",
+          "data": {
+            "shop": "Sklep"
+          }
+        },
+        "details": {
+          "title": "Sklep",
+          "data": {
+            "name": "Nazwa",
+            "kind": "Rodzaj",
+            "hours": "Godziny otwarcia",
+            "follow": "Śledź OpenStreetMap",
+            "closed_on_holidays": "Zamknięte w święta",
+            "exceptions": "Nietypowe dni"
+          },
+          "data_description": {
+            "hours": "Tak jak zapisuje je OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH oznacza święta.",
+            "follow": "Godziny są odczytywane ponownie raz w tygodniu. Poprawione tutaj pozostają bez zmian.",
+            "closed_on_holidays": "Gdy powyższe godziny nic o nich nie mówią.",
+            "exceptions": "Po kolei: 2027-01-12 zamknięte tego dnia; 2027-08-01/2027-08-21 zamknięte od jednego dnia do drugiego; 2027-12-24 09:00-17:00 inne godziny."
+          }
+        },
+        "reconfigure": {
+          "title": "Zmień sklep",
+          "data": {
+            "name": "Nazwa",
+            "kind": "Rodzaj",
+            "hours": "Godziny otwarcia",
+            "follow": "Śledź OpenStreetMap",
+            "closed_on_holidays": "Zamknięte w święta",
+            "exceptions": "Nietypowe dni"
+          },
+          "data_description": {
+            "hours": "Tak jak zapisuje je OpenStreetMap: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH oznacza święta.",
+            "follow": "Godziny są odczytywane ponownie raz w tygodniu. Poprawione tutaj pozostają bez zmian.",
+            "closed_on_holidays": "Gdy powyższe godziny nic o nich nie mówią.",
+            "exceptions": "Po kolei: 2027-01-12 zamknięte tego dnia; 2027-08-01/2027-08-21 zamknięte od jednego dnia do drugiego; 2027-12-24 09:00-17:00 inne godziny."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap nie odpowiada. Spróbuj później lub wpisz godziny.",
+        "nothing_found": "Nie znaleziono sklepu z godzinami otwarcia. Szukaj dalej lub wpisz je.",
+        "invalid_hours": "Te godziny są niezrozumiałe.",
+        "invalid_exceptions": "Jeden z tych dni jest niezrozumiały."
+      },
+      "abort": {
+        "already_configured": "Ten sklep już istnieje.",
+        "reconfigure_successful": "Sklep został zmieniony."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wspólne ustawienia sklepów",
+        "data": {
+          "notice": "Wyprzedzenie przed zmianą",
+          "country": "Kraj świąt",
+          "province": "Region",
+          "server": "Serwer OpenStreetMap"
+        },
+        "data_description": {
+          "notice": "Ile wcześniej informować o otwarciu lub zamknięciu.",
+          "province": "Jeśli ma własne święta.",
+          "server": "Adres serwera Overpass, z Twoim kluczem, jeśli go wymaga."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "Potrzebny jest pełny adres internetowy."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Godziny otwarcia",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Otwarto",
+              "closed": "Zamknięto",
+              "opening_soon": "Wkrótce otwarcie",
+              "closing_soon": "Wkrótce zamknięcie"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Następna zmiana"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Piekarnia",
+        "supermarket": "Supermarket",
+        "greengrocer": "Warzywniak",
+        "butcher": "Rzeźnik",
+        "pharmacy": "Apteka",
+        "health": "Zdrowie",
+        "restaurant": "Restauracja",
+        "cafe": "Kawiarnia",
+        "hairdresser": "Fryzjer",
+        "clothes": "Odzież",
+        "books": "Książki",
+        "florist": "Kwiaciarnia",
+        "hardware": "Budowlany",
+        "post": "Poczta",
+        "bank": "Bank",
+        "recycling": "Recykling",
+        "office": "Urząd",
+        "other": "Sklep"
+      }
+    }
+  }
+}

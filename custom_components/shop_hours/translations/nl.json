@@ -1,0 +1,175 @@
+{
+  "title": "Shop Hours",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Winkels rond een plek",
+        "description": "Je huis of een andere plek. Voeg daarna je winkels een voor een toe, vanaf de pagina van de integratie.",
+        "data": {
+          "name": "Naam",
+          "location": "Plek"
+        }
+      },
+      "reconfigure": {
+        "title": "Andere plek",
+        "description": "De toegevoegde winkels blijven zoals ze zijn: de plek is voor volgende zoekopdrachten.",
+        "data": {
+          "name": "Naam",
+          "location": "Plek"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Deze plek is al ingesteld.",
+      "reconfigure_successful": "De plek is gewijzigd."
+    }
+  },
+  "config_subentries": {
+    "shop": {
+      "entry_type": "Winkel",
+      "initiate_flow": {
+        "user": "Winkel toevoegen",
+        "reconfigure": "Winkel wijzigen"
+      },
+      "step": {
+        "user": {
+          "title": "Winkel toevoegen",
+          "menu_options": {
+            "search": "Zoeken op OpenStreetMap",
+            "details": "Openingstijden invoeren"
+          }
+        },
+        "search": {
+          "title": "Winkel zoeken",
+          "description": "Alleen winkels waarvan de openingstijden op OpenStreetMap staan worden gevonden. De plek wordt afgerond op ongeveer een kilometer verstuurd.",
+          "data": {
+            "kind": "Soort",
+            "name": "Naam",
+            "radius": "Afstand"
+          },
+          "data_description": {
+            "kind": "Niets gekozen: allemaal.",
+            "name": "Een deel van de naam is genoeg."
+          }
+        },
+        "pick": {
+          "title": "Welke?",
+          "data": {
+            "shop": "Winkel"
+          }
+        },
+        "details": {
+          "title": "Winkel",
+          "data": {
+            "name": "Naam",
+            "kind": "Soort",
+            "hours": "Openingstijden",
+            "follow": "OpenStreetMap volgen",
+            "closed_on_holidays": "Gesloten op feestdagen",
+            "exceptions": "Bijzondere dagen"
+          },
+          "data_description": {
+            "hours": "Zoals OpenStreetMap ze schrijft: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH staat voor de feestdagen.",
+            "follow": "De tijden worden een keer per week opnieuw gelezen. Tijden die je hier verbetert blijven staan.",
+            "closed_on_holidays": "Als de tijden hierboven er niets over zeggen.",
+            "exceptions": "Een voor een: 2027-01-12 die dag gesloten; 2027-08-01/2027-08-21 gesloten van de ene tot de andere dag; 2027-12-24 09:00-17:00 andere tijden."
+          }
+        },
+        "reconfigure": {
+          "title": "Winkel wijzigen",
+          "data": {
+            "name": "Naam",
+            "kind": "Soort",
+            "hours": "Openingstijden",
+            "follow": "OpenStreetMap volgen",
+            "closed_on_holidays": "Gesloten op feestdagen",
+            "exceptions": "Bijzondere dagen"
+          },
+          "data_description": {
+            "hours": "Zoals OpenStreetMap ze schrijft: Mo-Fr 09:00-12:30,14:00-19:00; Sa 09:00-12:30; PH off. PH staat voor de feestdagen.",
+            "follow": "De tijden worden een keer per week opnieuw gelezen. Tijden die je hier verbetert blijven staan.",
+            "closed_on_holidays": "Als de tijden hierboven er niets over zeggen.",
+            "exceptions": "Een voor een: 2027-01-12 die dag gesloten; 2027-08-01/2027-08-21 gesloten van de ene tot de andere dag; 2027-12-24 09:00-17:00 andere tijden."
+          }
+        }
+      },
+      "error": {
+        "cannot_connect": "OpenStreetMap antwoordt niet. Probeer het later of voer de tijden in.",
+        "nothing_found": "Geen winkel met openingstijden gevonden. Zoek verder weg of voer ze in.",
+        "invalid_hours": "Deze tijden worden niet begrepen.",
+        "invalid_exceptions": "Een van deze dagen wordt niet begrepen."
+      },
+      "abort": {
+        "already_configured": "Deze winkel is er al.",
+        "reconfigure_successful": "De winkel is gewijzigd."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wat de winkels delen",
+        "data": {
+          "notice": "Waarschuwing voor een wijziging",
+          "country": "Land van de feestdagen",
+          "province": "Regio",
+          "server": "OpenStreetMap-server"
+        },
+        "data_description": {
+          "notice": "Hoe lang voor het openen of sluiten het wordt gemeld.",
+          "province": "Als die eigen feestdagen heeft.",
+          "server": "Het adres van een Overpass-server, met je sleutel als die nodig is."
+        }
+      }
+    },
+    "error": {
+      "invalid_server": "Een volledig webadres is nodig."
+    }
+  },
+  "entity": {
+    "event": {
+      "opening": {
+        "name": "Openingstijden",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "opened": "Geopend",
+              "closed": "Gesloten",
+              "opening_soon": "Opent binnenkort",
+              "closing_soon": "Sluit binnenkort"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "next_change": {
+        "name": "Volgende wijziging"
+      }
+    }
+  },
+  "selector": {
+    "kinds": {
+      "options": {
+        "bakery": "Bakker",
+        "supermarket": "Supermarkt",
+        "greengrocer": "Groenteboer",
+        "butcher": "Slager",
+        "pharmacy": "Apotheek",
+        "health": "Gezondheid",
+        "restaurant": "Restaurant",
+        "cafe": "Café",
+        "hairdresser": "Kapper",
+        "clothes": "Kleding",
+        "books": "Boeken",
+        "florist": "Bloemist",
+        "hardware": "Bouwmarkt",
+        "post": "Postkantoor",
+        "bank": "Bank",
+        "recycling": "Milieustraat",
+        "office": "Gemeentehuis",
+        "other": "Winkel"
+      }
+    }
+  }
+}
