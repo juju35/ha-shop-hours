@@ -21,7 +21,6 @@ export const COMMON_STYLE = `
   .s-sleep { --c: var(--cc-sleep); } .s-teal { --c: var(--cc-teal); } .s-na { --c: var(--cc-idle); }
   .s-ok, .s-warn, .s-alert, .s-info, .s-sleep, .s-teal, .s-na { --ct: color-mix(in srgb, var(--c) 55%, var(--primary-text-color, #212121)); }
   .ctx { color: var(--ct); }
-  .warning { padding: 16px; --c: var(--cc-warn); color: color-mix(in srgb, var(--c) 40%, var(--primary-text-color, #212121)); }
 `;
 
 // The width of an element's whole text in its own font, in fractional pixels (scrollWidth is rounded).
@@ -179,6 +178,8 @@ export const CARD_STYLE = `
   .axis .now { font-weight: 700; color: color-mix(in srgb, var(--cc-info) 65%, var(--primary-text-color, #212121)); }
   @container (max-width: 439px) { .axis .near { display: none; } }
   @container (max-width: 359px) { .axis .mid { display: none; } }
+  button.add { flex-direction: row; align-items: center; justify-content: center; gap: 8px; font-size: 14px; line-height: 18px; font-weight: 500; text-align: center; color: var(--ct); }
+  .add span { min-width: 0; overflow-wrap: anywhere; }
   button.shop { gap: 7px; padding: 9px 12px 11px; text-align: start; }
   .shop .top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
   .shop .top > .icon { color: var(--ct); }

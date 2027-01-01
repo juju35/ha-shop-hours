@@ -44,3 +44,8 @@ export const plural = (hass, config, key, n, shown = n, vars = {}) => {
 
 export const svgIcon = (path, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
 export const unavailableState = (st) => !st || st.state === "unavailable";
+
+export const navigate = (path) => {
+  history.pushState(null, "", path);
+  window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+};
