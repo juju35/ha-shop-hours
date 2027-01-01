@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { mockHass, NOW } from "../scripts/screenshots/mock.mjs";
 import { load } from "./load.mjs";
 
-const mc = load(["axisOf", "inOrder", "minutesOf", "shopIds", "shopOf", "KINDS", "FRONTS", "STRINGS", "ICONS", "sceneStyle", "skySvg", "streetSvg", "shopSvg", "ShopHoursCard", "ShopHoursMiniCard", "ShopHoursCardEditor", "ShopHoursMiniCardEditor"]);
+const mc = load(["axisOf", "dialled", "inOrder", "minutesOf", "shopIds", "shopOf", "KINDS", "FRONTS", "STRINGS", "ICONS", "sceneStyle", "skySvg", "streetSvg", "shopSvg", "ShopHoursCard", "ShopHoursMiniCard", "ShopHoursCardEditor", "ShopHoursMiniCardEditor"]);
 const plain = (x) => JSON.parse(JSON.stringify(x));
 
 const card = (Cls, config = {}, hass = mockHass(), now = NOW) => {
@@ -97,6 +97,21 @@ test("a shop opened: its week, the days told apart", () => {
   assert.equal((el._detailHtml().match(/class="wd/g) || []).length, 7);
   click(el, "close");
   assert.equal(el._detail, null);
+});
+
+test("the phone number of a shop is called at a tap", () => {
+  const written = { "+33 2 99 00 00 01": "+33299000001", "+33 (0)2 99 00 00 01": "+33299000001", "02.99.00.00.01": "0299000001", "+1 202-555-0143 ext. 5": "+12025550143", "": "", "ask inside": "", 'x"><b>': "" };
+  for (const [phone, number] of Object.entries(written)) assert.equal(mc.dialled(phone), number, phone);
+  const el = card(mc.ShopHoursCard);
+  const link = /<a class="tile act s-info" href="tel:\+12025550143">/;
+  assert.doesNotMatch(el._render(), /tel:/);
+  click(el, "more", "binary_sensor.pharmacy");
+  assert.match(el._detailHtml(), link);
+  has(text(el._detailHtml()), ["+1 202-555-0143"]);
+  click(el, "close");
+  click(el, "more", "binary_sensor.market");
+  assert.doesNotMatch(el._detailHtml(), /tel:/);
+  assert.match(card(mc.ShopHoursCard, {}, mockHass({ only: "pharmacy" }))._render(), link);
 });
 
 test("a public holiday the hours do not speak of is told", () => {

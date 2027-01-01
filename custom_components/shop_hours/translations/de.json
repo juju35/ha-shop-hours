@@ -64,6 +64,7 @@
             "name": "Name",
             "kind": "Art",
             "hours": "Öffnungszeiten",
+            "phone": "Telefon",
             "follow": "OpenStreetMap folgen",
             "closed_on_holidays": "An Feiertagen geschlossen",
             "exceptions": "Besondere Tage"
@@ -81,6 +82,7 @@
             "name": "Name",
             "kind": "Art",
             "hours": "Öffnungszeiten",
+            "phone": "Telefon",
             "follow": "OpenStreetMap folgen",
             "closed_on_holidays": "An Feiertagen geschlossen",
             "exceptions": "Besondere Tage"

@@ -64,6 +64,7 @@
             "name": "Nazwa",
             "kind": "Rodzaj",
             "hours": "Godziny otwarcia",
+            "phone": "Telefon",
             "follow": "Śledź OpenStreetMap",
             "closed_on_holidays": "Zamknięte w święta",
             "exceptions": "Nietypowe dni"
@@ -81,6 +82,7 @@
             "name": "Nazwa",
             "kind": "Rodzaj",
             "hours": "Godziny otwarcia",
+            "phone": "Telefon",
             "follow": "Śledź OpenStreetMap",
             "closed_on_holidays": "Zamknięte w święta",
             "exceptions": "Nietypowe dni"

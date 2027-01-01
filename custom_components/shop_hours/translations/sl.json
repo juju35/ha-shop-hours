@@ -64,6 +64,7 @@
             "name": "Ime",
             "kind": "Vrsta",
             "hours": "Delovni čas",
+            "phone": "Telefon",
             "follow": "Sledi OpenStreetMap",
             "closed_on_holidays": "Zaprto ob praznikih",
             "exceptions": "Posebni dnevi"
@@ -81,6 +82,7 @@
             "name": "Ime",
             "kind": "Vrsta",
             "hours": "Delovni čas",
+            "phone": "Telefon",
             "follow": "Sledi OpenStreetMap",
             "closed_on_holidays": "Zaprto ob praznikih",
             "exceptions": "Posebni dnevi"

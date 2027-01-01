@@ -64,6 +64,7 @@
             "name": "Назва",
             "kind": "Вид",
             "hours": "Години роботи",
+            "phone": "Телефон",
             "follow": "Стежити за OpenStreetMap",
             "closed_on_holidays": "Зачинено у святкові дні",
             "exceptions": "Особливі дні"
@@ -81,6 +82,7 @@
             "name": "Назва",
             "kind": "Вид",
             "hours": "Години роботи",
+            "phone": "Телефон",
             "follow": "Стежити за OpenStreetMap",
             "closed_on_holidays": "Зачинено у святкові дні",
             "exceptions": "Особливі дні"

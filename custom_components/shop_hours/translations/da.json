@@ -64,6 +64,7 @@
             "name": "Navn",
             "kind": "Type",
             "hours": "Åbningstider",
+            "phone": "Telefon",
             "follow": "Følg OpenStreetMap",
             "closed_on_holidays": "Lukket på helligdage",
             "exceptions": "Særlige dage"
@@ -81,6 +82,7 @@
             "name": "Navn",
             "kind": "Type",
             "hours": "Åbningstider",
+            "phone": "Telefon",
             "follow": "Følg OpenStreetMap",
             "closed_on_holidays": "Lukket på helligdage",
             "exceptions": "Særlige dage"

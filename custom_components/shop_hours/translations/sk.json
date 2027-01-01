@@ -64,6 +64,7 @@
             "name": "Názov",
             "kind": "Druh",
             "hours": "Otváracie hodiny",
+            "phone": "Telefón",
             "follow": "Sledovať OpenStreetMap",
             "closed_on_holidays": "Zatvorené cez sviatky",
             "exceptions": "Nezvyčajné dni"
@@ -81,6 +82,7 @@
             "name": "Názov",
             "kind": "Druh",
             "hours": "Otváracie hodiny",
+            "phone": "Telefón",
             "follow": "Sledovať OpenStreetMap",
             "closed_on_holidays": "Zatvorené cez sviatky",
             "exceptions": "Nezvyčajné dni"

@@ -64,6 +64,7 @@
             "name": "Naam",
             "kind": "Soort",
             "hours": "Openingstijden",
+            "phone": "Telefoon",
             "follow": "OpenStreetMap volgen",
             "closed_on_holidays": "Gesloten op feestdagen",
             "exceptions": "Bijzondere dagen"
@@ -81,6 +82,7 @@
             "name": "Naam",
             "kind": "Soort",
             "hours": "Openingstijden",
+            "phone": "Telefoon",
             "follow": "OpenStreetMap volgen",
             "closed_on_holidays": "Gesloten op feestdagen",
             "exceptions": "Bijzondere dagen"

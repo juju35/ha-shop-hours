@@ -15,6 +15,8 @@ from custom_components.shop_hours.const import DOMAIN
 HOME = {"latitude": 47.512345, "longitude": 1.543219}
 # A Saturday, in Paris.
 NOW = "2027-01-09T18:35:00+01:00"
+# A number kept for fiction in France
+PHONE = "+33 1 99 00 12 34"
 WEEK = "Mo-Sa 09:00-12:30,14:00-19:00"
 
 
@@ -31,7 +33,13 @@ def shops() -> list[dict[str, Any]]:
     """What is around the home."""
     area = shop(5, "Supermarché", "Mo-Sa 08:30-20:30", 0.01, shop="supermarket")
     return [
-        shop(1, "Pharmacie Centrale", f"{WEEK}; PH off", amenity="pharmacy", **{"addr:street": "Rue Haute"}),
+        shop(
+            1,
+            "Pharmacie Centrale",
+            f"{WEEK}; PH off",
+            amenity="pharmacy",
+            **{"addr:street": "Rue Haute", "phone": PHONE},
+        ),
         shop(2, "Boulangerie du Marché", "Tu-Su 07:00-13:00,15:00-19:30", 0.002, shop="bakery"),
         shop(3, "Café du Port", "sunrise-sunset", 0.001, amenity="cafe"),
         shop(4, "Trop loin", WEEK, 0.5, shop="bakery"),

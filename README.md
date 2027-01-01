@@ -32,6 +32,7 @@ Home Assistant integration that answers **"is it still open?"**: the opening hou
 
 - **Your shops, found around your home**: pick them from OpenStreetMap by kind or by name, with their hours; or type the hours yourself
 - **Open or closed, and until when**: a sensor for each shop, with the time of its next change
+- **Its phone number**, called at a tap, when OpenStreetMap has it or when you type it
 - **Before it is too late**: an event when a shop opens or closes, and some time before (30 minutes, or as you choose)
 - **Public holidays** of your country and region. When the hours of a shop say nothing about them, the card warns that they may differ, unless you tell that it closes
 - **Unusual days**: two weeks of holidays, a day closed, other hours on Christmas Eve
@@ -87,9 +88,11 @@ If your dashboards are in YAML mode, the cards are loaded on every page without 
 
 1. **Settings → Devices & services → Add integration → Shop Hours**: a name and a place, your home by default.
 2. On the page of the integration, **Add a shop**, once for each:
-   - **Find it on OpenStreetMap**: a kind, a part of its name, how far to look (3 km by default, up to 20). Pick it in the list, check its hours.
+   - **Find it on OpenStreetMap**: a kind, a part of its name, how far to look (3 km by default, up to 20). Pick it in the list, check its hours and its phone number.
    - **Type its opening hours**: for a shop that is not on the map.
 3. **Configure**: how long before a change the event is sent (30 minutes by default), the country and region of the public holidays, and the OpenStreetMap server.
+
+The hours and the phone number of a shop found on the map are read again once a week. Correct one of them, and the shop is no longer followed: what you typed stays. A number added where the map has none changes nothing to that.
 
 A shop is changed or removed from its menu (⋮), on the same page.
 
@@ -175,7 +178,7 @@ The names below are for a shop called *Market Bakery*, in English; the ids follo
 
 | Entity | What it gives |
 |---|---|
-| `binary_sensor.market_bakery` | On while it is open |
+| `binary_sensor.market_bakery` | On while it is open; its attribute `phone` is its phone number |
 | `sensor.market_bakery_next_change` | When it closes, or opens again |
 | `event.market_bakery_opening_hours` | `opened`, `closed`, `opening_soon` or `closing_soon`; its attribute `at` is the time of the change |
 
@@ -202,7 +205,7 @@ automation:
 
 ### Diagnostics
 
-**Settings → Devices & services → Shop Hours → ⋮ → Download diagnostics** gives the settings and the hours. The place, the names of the shops, their distances and the address of the server are left out: the file can be attached to an issue.
+**Settings → Devices & services → Shop Hours → ⋮ → Download diagnostics** gives the settings and the hours. The place, the names of the shops, their phone numbers, their distances and the address of the server are left out: the file can be attached to an issue.
 
 ## Screenshots
 

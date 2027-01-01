@@ -7,7 +7,7 @@ import json
 import re
 from dataclasses import dataclass
 from math import asin, cos, radians, sin, sqrt
-from typing import Any
+from typing import Any, NamedTuple
 from unicodedata import combining, normalize
 
 import aiohttp
@@ -79,6 +79,14 @@ class Found:
     hours: str
     street: str
     metres: int
+    phone: str = ""
+
+
+class Read(NamedTuple):
+    """What is read again of a shop."""
+
+    hours: str
+    phone: str
 
 
 def kind_of(tags: dict[str, Any]) -> str:
@@ -123,6 +131,11 @@ def _text(tags: dict[str, Any], *keys: str) -> str:
     return next((str(tags[key]).strip()[:120] for key in keys if tags.get(key)), "")
 
 
+def phone_of(tags: dict[str, Any]) -> str:
+    """The phone number of a shop, the first one when it has several."""
+    return _text(tags, "phone", "contact:phone", "mobile", "contact:mobile").split(";")[0].strip()
+
+
 def read_found(
     elements: list[dict[str, Any]], home: tuple[float, float], radius: float, kind: str | None, words: str = ""
 ) -> list[Found]:
@@ -145,7 +158,8 @@ def read_found(
         if words and not all(word in plain(f"{name} {tags.get('brand', '')}") for word in plain(words).split()):
             continue
         street = _text(tags, "addr:street", "contact:street")
-        found.append(Found(one, name, its_kind, str(tags["opening_hours"]), street, round(away)))
+        hours = str(tags["opening_hours"])
+        found.append(Found(one, name, its_kind, hours, street, round(away), phone_of(tags)))
     return sorted(found, key=lambda shop: shop.metres)
 
 
@@ -207,11 +221,11 @@ class Osm:
         answer = await self._async_ask(search_query(home, radius, kind), PAUSES)
         return read_found(answer, home, radius, kind, words)
 
-    async def async_hours(self, ids: list[str]) -> dict[str, str]:
-        """The hours of these shops; one that is gone, or without hours any more, is missing."""
+    async def async_hours(self, ids: list[str]) -> dict[str, Read]:
+        """The hours and the phone number of these shops; one that is gone, or without hours any more, is missing."""
         answer = await self._async_ask(hours_query(ids))
         return {
-            f"{item.get('type')}/{item.get('id')}": str(item["tags"]["opening_hours"])
+            f"{item.get('type')}/{item.get('id')}": Read(str(item["tags"]["opening_hours"]), phone_of(item["tags"]))
             for item in answer
             if isinstance(item.get("tags"), dict) and item["tags"].get("opening_hours")
         }

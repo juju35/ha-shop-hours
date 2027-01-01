@@ -5,9 +5,18 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from custom_components.shop_hours import config_flow, osm
-from custom_components.shop_hours.osm import KINDS, Osm, OsmError, hours_query, kind_of, read_found, search_query
+from custom_components.shop_hours.osm import (
+    KINDS,
+    Osm,
+    OsmError,
+    hours_query,
+    kind_of,
+    phone_of,
+    read_found,
+    search_query,
+)
 
-from .common import HOME, shops
+from .common import HOME, PHONE, shops
 
 PLACE = (HOME["latitude"], HOME["longitude"])
 
@@ -30,7 +39,7 @@ def test_the_nearest_first() -> None:
         ("node/1", "pharmacy", 334),
         ("way/5", "supermarket", 1112),
     ]
-    assert found[2].street == "Rue Haute"
+    assert (found[2].street, found[2].phone, found[1].phone) == ("Rue Haute", PHONE, "")
     assert [s.id for s in read_found(shops(), PLACE, 3, None, "marche BOULANGERIE")] == ["node/2"]
     assert [s.id for s in read_found(shops(), PLACE, 3, "pharmacy")] == ["node/1"]
     assert [s.id for s in read_found(shops(), PLACE, 1, None)] == ["node/3", "node/2", "node/1"]
@@ -41,6 +50,12 @@ def test_the_kinds() -> None:
         for key, values in keys.items():
             assert all(kind_of({key: value}) == kind for value in values)
     assert kind_of({"shop": "sewing"}) == "other"
+
+
+def test_the_phone_number() -> None:
+    assert phone_of({"contact:phone": f"{PHONE}; +33 1 99 00 56 78"}) == PHONE
+    assert phone_of({"contact:mobile": PHONE}) == PHONE
+    assert phone_of({}) == ""
 
 
 def test_only_ids_are_asked() -> None:

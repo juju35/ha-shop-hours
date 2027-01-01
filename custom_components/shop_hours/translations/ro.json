@@ -64,6 +64,7 @@
             "name": "Nume",
             "kind": "Tip",
             "hours": "Program",
+            "phone": "Telefon",
             "follow": "Urmați OpenStreetMap",
             "closed_on_holidays": "Închis de sărbătorile legale",
             "exceptions": "Zile speciale"
@@ -81,6 +82,7 @@
             "name": "Nume",
             "kind": "Tip",
             "hours": "Program",
+            "phone": "Telefon",
             "follow": "Urmați OpenStreetMap",
             "closed_on_holidays": "Închis de sărbătorile legale",
             "exceptions": "Zile speciale"

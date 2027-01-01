@@ -6,7 +6,7 @@ import { ICONS } from "./core.js";
 import { esc, navigate, svgIcon } from "./helpers.js";
 import { MAX_HOUSES, shopSvg, streetSvg } from "./scene.js";
 import { HOUSE, SHOP_W } from "./scene-art.js";
-import { axisOf, inOrder, shopIds, shopOf } from "./shop-data.js";
+import { axisOf, dialled, inOrder, shopIds, shopOf } from "./shop-data.js";
 
 const HOUR = 3600000;
 // The street of a card without any shop yet, all closed.
@@ -52,7 +52,7 @@ export class ShopHoursCard extends IllustratedCard {
   // No shop yet: the button that leads where they are added, for those who may open it.
   _emptyBody() {
     if (this._hass.user?.is_admin === false) return "";
-    return `<div class="content"><button class="tile add s-info" data-action="add">${svgIcon(ICONS.add)}<span>${esc(this._t("add_shop"))}</span></button></div>`;
+    return `<div class="content"><button class="tile act s-info" data-action="add">${svgIcon(ICONS.add)}<span>${esc(this._t("add_shop"))}</span></button></div>`;
   }
 
   _one() {
@@ -208,12 +208,18 @@ export class ShopHoursCard extends IllustratedCard {
       .join("")}</div>`;
   }
 
+  // Its phone number, called at a tap.
+  _call(shop) {
+    const number = dialled(shop.phone);
+    return number ? `<a class="tile act s-info" href="tel:${number}">${svgIcon(ICONS.phone)}<span>${esc(shop.phone)}</span></a>` : "";
+  }
+
   _body() {
     const { shops } = this._data;
     const axis = axisOf(shops);
     const minute = this._minute();
     const one = this._one();
-    return `${this._axis(axis, minute)}${shops.map((s) => this._row(s, axis, minute)).join("")}${one ? this._week(one) : this._notes()}`;
+    return `${this._axis(axis, minute)}${shops.map((s) => this._row(s, axis, minute)).join("")}${one ? this._call(one) + this._week(one) : this._notes()}`;
   }
 
   // One shop: how it is now, and its week.
@@ -221,7 +227,7 @@ export class ShopHoursCard extends IllustratedCard {
     const shop = this._data.shops.find((s) => s.id === this._detail.id);
     if (!shop) return "";
     const head = `<span class="ci s-${shop.level}">${svgIcon(ICONS[`k_${shop.kind}`])}</span><div><h3 id="dlg-title">${esc(shop.name)}</h3><div class="sm">${esc(this._t(`k_${shop.kind}`))}</div></div>`;
-    return this._dialog(shop.level, head, `<div class="state">${esc(this._say(shop))}</div>${this._week(shop)}`);
+    return this._dialog(shop.level, head, `<div class="state">${esc(this._say(shop))}</div>${this._call(shop)}${this._week(shop)}`);
   }
 
   _action(action, arg, ev) {
