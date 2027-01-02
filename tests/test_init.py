@@ -191,3 +191,15 @@ async def test_the_cards_with_dashboards_in_yaml(hass: HomeAssistant, stub_front
     with patch("custom_components.shop_hours._lovelace_resources", return_value=(None, "yaml")):
         await setup(hass, entry_of())
     assert stub_frontend.call_args.args[1].startswith("/shop_hours_static/shop-hours-card.js?v=")
+
+
+async def test_a_weekly_reading_loads_the_place_again_once(hass: HomeAssistant, server, freezer) -> None:
+    followed = [subentry(key, key, WEEK, osm=f"node/{n}", follow=True, phone="") for n, key in enumerate("xyz", 1)]
+    server.elements = [{**server.elements[0], "id": n} for n in (1, 2, 3)]
+    entry = entry_of(*followed)
+    await setup(hass, entry)
+    with patch.object(hass.config_entries, "async_reload", wraps=hass.config_entries.async_reload) as reload:
+        await clock(hass, freezer, "2027-01-16T18:35:30+01:00")
+    assert all(entry.subentries[key].data["position"] for key in "xyz")
+    assert all(hass.states.get(f"binary_sensor.{key}").attributes["position"] for key in "xyz")
+    assert reload.call_count == 1

@@ -91,8 +91,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ShopHoursConfigEntry) ->
 
 
 async def _async_reload(hass: HomeAssistant, entry: ShopHoursConfigEntry) -> None:
-    """A shop was added or changed, or an option."""
-    await hass.config_entries.async_reload(entry.entry_id)
+    """A shop was added or changed, or an option. A weekly reading loads the place again itself, once."""
+    if not entry.runtime_data.writing:
+        await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ShopHoursConfigEntry) -> bool:

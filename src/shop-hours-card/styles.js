@@ -155,8 +155,8 @@ export const BASE_STYLE = `
   .btn .icon { width: 16px; height: 16px; }
   /* ── Popup, at the top of the card ── */
   .backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: flex-start; justify-content: center;
-              padding-top: 10px; box-sizing: border-box; z-index: 9; border-radius: inherit; }
-  .modal { background: var(--card-background-color, #fff); color: var(--primary-text-color); width: min(94%, 400px); max-height: calc(100% - 20px);
+              padding-top: var(--pop-top, 10px); box-sizing: border-box; z-index: 9; border-radius: inherit; }
+  .modal { background: var(--card-background-color, #fff); color: var(--primary-text-color); width: min(94%, 400px); max-height: min(calc(100% - 20px), calc(100dvh - 76px));
            overflow: auto; box-sizing: border-box; border-radius: 14px; padding: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.35);
            display: flex; flex-direction: column; gap: 12px; }
   /* A folded mini card or a card with little to show would cut the popup: it grows while the popup is open. */

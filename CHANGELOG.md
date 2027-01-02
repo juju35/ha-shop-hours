@@ -9,6 +9,11 @@
 - The distance of each shop, beside its name and on its week
 - The sensor of a shop tells where it is in a new attribute, `position` (latitude, longitude)
 
+### Fixes
+
+- Opened from the end of a long list, the week of a shop shows on the screen instead of at the top of the card
+- A weekly reading that changes several shops loads them again once, not once for each
+
 ## 1.2.1 - 2027-01-01
 
 ### Fixes

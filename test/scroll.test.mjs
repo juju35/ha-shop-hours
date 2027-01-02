@@ -136,3 +136,32 @@ for (const type of ["shop-hours-card", "shop-hours-mini-card"])
     assert.deepEqual(r, { below: true, minutes: 3, again: 0, same: true, left: "" });
     await page.close();
   });
+
+test("opened from the end of a long list, the popup is on the screen", async (t) => {
+  if (skip) return t.skip(skip);
+  const page = await browser.newPage({ viewport: { width: 400, height: 600 } });
+  await page.clock.setFixedTime(new Date(NOW));
+  await page.setContent("<!doctype html><body style='margin:0;font-family:Arial'></body>");
+  for (const content of [HA_CARD, mock, source]) await page.addScriptTag({ content });
+  const tops = await page.evaluate(async () => {
+    const el = document.createElement("shop-hours-card");
+    el.setConfig({ type: "custom:shop-hours-card" });
+    el.hass = window.mockHass({ state: "every" });
+    document.body.append(el);
+    const wait = () => new Promise((r) => setTimeout(r, 100));
+    await wait();
+    const open = async (n) => {
+      const rows = [...el.shadowRoot.querySelectorAll('[data-action="more"]')];
+      rows.at(n).scrollIntoView({ block: "end" });
+      rows.at(n).click();
+      await wait();
+      const { top } = el.shadowRoot.querySelector(".modal").getBoundingClientRect();
+      const inCard = top - el.getBoundingClientRect().top;
+      el.shadowRoot.querySelector(".close").click();
+      return [Math.round(top), Math.round(inCard)];
+    };
+    return [await open(-1), await open(0)];
+  });
+  assert.ok(tops[0][0] >= 0 && tops[0][0] < 300, `${tops}`);
+  await page.close();
+});
