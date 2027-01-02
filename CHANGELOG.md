@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1 - 2027-01-02
+
+### Fixes
+
+- A click under a card that folds no longer moves the page
+- Opened from the last shops of a long list, the week of a shop shows whole
+
 ## 1.3.0 - 2027-01-02
 
 ### Features
