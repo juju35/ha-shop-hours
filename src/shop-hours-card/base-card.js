@@ -5,7 +5,7 @@
 import { ICONS } from "./core.js";
 import { esc, fmtLang, plural, svgIcon, t } from "./helpers.js";
 import { sceneStyle, skySvg } from "./scene.js";
-import { inDialog, morph, watchOutside } from "./shadow-dom-patching.js";
+import { inDialog, keepInPlace, morph, watchOutside } from "./shadow-dom-patching.js";
 import { store } from "./store.js";
 import { BANNER_STYLE, BASE_STYLE, CARD_STYLE, COMMON_STYLE, textWidth } from "./styles.js";
 
@@ -35,8 +35,8 @@ export class IllustratedCard extends HTMLElement {
     // A click elsewhere on the page closes the popup, and only that; without a popup it folds back what was unfolded.
     this._onOutside = (ev) => {
       if (inDialog(ev)) return;
-      if (this._detail) this._closeDetail(false);
-      else if (this._zoomed) this._setZoom(false);
+      if (!this._detail && !this._zoomed) return;
+      keepInPlace(this, ev.composedPath()[0], () => (this._detail ? this._closeDetail(false) : this._setZoom(false)));
     };
   }
 
@@ -289,15 +289,17 @@ export class IllustratedCard extends HTMLElement {
     if (keyboard) this.shadowRoot.querySelector?.(".modal .close")?.focus({ preventScroll: true });
   }
 
-  // At the top of the card, or of what the screen shows of it: a long list can be opened far below its top. A property of the
-  // host, out of what is drawn again.
+  // At the top of the card, or of what the screen shows of it: a long list can be opened far below its top. Opened near its
+  // end, the card grows by what the popup needs. Properties of the host, out of what is drawn again.
   _placePopup() {
     const modal = this.shadowRoot.querySelector?.(".modal");
     if (!modal?.getBoundingClientRect || !this.isConnected) return;
     this.style.removeProperty("--pop-top");
-    const card = this.getBoundingClientRect();
-    const top = Math.min(SCREEN_TOP - card.top, card.height - modal.offsetHeight - 20);
-    if (top > 10) this.style.setProperty("--pop-top", `${Math.round(top)}px`);
+    this.style.removeProperty("--pop-min");
+    const top = Math.round(SCREEN_TOP - this.getBoundingClientRect().top);
+    if (top <= 10) return;
+    this.style.setProperty("--pop-min", `${top + modal.offsetHeight + 20}px`);
+    this.style.setProperty("--pop-top", `${top}px`);
   }
 
   _closeDetail(refocus) {

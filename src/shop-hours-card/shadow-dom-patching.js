@@ -44,6 +44,24 @@ export const morph = (root, html) => {
 // A click inside a dialog (more-info opened from the card) is not a click outside the card.
 export const inDialog = (ev) => ev.composedPath().some((n) => ["ha-more-info-dialog", "ha-dialog", "dialog"].includes(n.localName));
 
+// The element just clicked stays under the pointer when a card above it folds: what scrolls the card is moved by as much.
+// Safari has no scroll anchoring, and Chromium's own correction is off for the time of the fold, or both would add up.
+export const keepInPlace = (card, target, draw) => {
+  const at = target?.getBoundingClientRect?.().top;
+  let scroller = card;
+  while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY)))
+    scroller = scroller.assignedSlot || scroller.parentElement || scroller.getRootNode().host;
+  scroller ||= document.scrollingElement;
+  if (at === undefined || !scroller) return draw();
+  const { overflowAnchor } = scroller.style;
+  scroller.style.overflowAnchor = "none";
+  draw();
+  if (target.isConnected) scroller.scrollTop += target.getBoundingClientRect().top - at;
+  requestAnimationFrame(() => {
+    scroller.style.overflowAnchor = overflowAnchor;
+  });
+};
+
 // "A click elsewhere" is caught on the pointer, not only on the click event: on iOS (Safari and the companion app)
 // a tap on something that is not clickable sends no click to the page. The handler runs when the press and the
 // release are both outside the card; keyboard clicks (no click count) still go through the click event.
