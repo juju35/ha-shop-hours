@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0 - 2027-01-02
+
+### Features
+
+- **The way to a shop**: a *Directions* button on its week opens the route in Google Maps. The shops already added from OpenStreetMap, and still followed, get theirs at the next weekly reading; a shop typed by hand has none
+- **A favourite**: a star on the week of a shop puts it first in the list, in this browser
+- The distance of each shop, beside its name and on its week
+- The sensor of a shop tells where it is in a new attribute, `position` (latitude, longitude)
+
+### Fixes
+
+- Opened from the end of a long list, the week of a shop shows on the screen instead of at the top of the card
+- A weekly reading that changes several shops loads them again once, not once for each
+
 ## 1.2.1 - 2027-01-01
 
 ### Fixes

@@ -34,6 +34,8 @@ export default {
   week: "Program",
   no_shop: "Niciun magazin",
   add_shop: "Adăugați un magazin",
+  route: "Traseu",
+  favourite: "Favorit",
   shops: "Magazine",
   animations: "Animații",
   n_open_one: "{n} deschis",

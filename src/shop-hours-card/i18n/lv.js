@@ -34,6 +34,8 @@ export default {
   week: "Darba laiks",
   no_shop: "Nav veikala",
   add_shop: "Pievienot veikalu",
+  route: "Maršruts",
+  favourite: "Izlase",
   shops: "Veikali",
   animations: "Animācijas",
   n_open_zero: "{n} atvērtu",

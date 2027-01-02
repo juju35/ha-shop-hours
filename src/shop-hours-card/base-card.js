@@ -9,6 +9,9 @@ import { inDialog, morph, watchOutside } from "./shadow-dom-patching.js";
 import { store } from "./store.js";
 import { BANNER_STYLE, BASE_STYLE, CARD_STYLE, COMMON_STYLE, textWidth } from "./styles.js";
 
+// Under the toolbar of Home Assistant.
+const SCREEN_TOP = 66;
+
 export class IllustratedCard extends HTMLElement {
   // The mini card shows its header and a line until its detail button unfolds it.
   static get mini() {
@@ -282,7 +285,19 @@ export class IllustratedCard extends HTMLElement {
     this._detail = detail;
     window.addEventListener("keydown", this._onKey);
     this._redraw();
+    this._placePopup();
     if (keyboard) this.shadowRoot.querySelector?.(".modal .close")?.focus({ preventScroll: true });
+  }
+
+  // At the top of the card, or of what the screen shows of it: a long list can be opened far below its top. A property of the
+  // host, out of what is drawn again.
+  _placePopup() {
+    const modal = this.shadowRoot.querySelector?.(".modal");
+    if (!modal?.getBoundingClientRect || !this.isConnected) return;
+    this.style.removeProperty("--pop-top");
+    const card = this.getBoundingClientRect();
+    const top = Math.min(SCREEN_TOP - card.top, card.height - modal.offsetHeight - 20);
+    if (top > 10) this.style.setProperty("--pop-top", `${Math.round(top)}px`);
   }
 
   _closeDetail(refocus) {

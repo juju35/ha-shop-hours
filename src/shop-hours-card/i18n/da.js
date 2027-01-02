@@ -34,6 +34,8 @@ export default {
   week: "Åbningstider",
   no_shop: "Ingen butik",
   add_shop: "Tilføj en butik",
+  route: "Rute",
+  favourite: "Favorit",
   shops: "Butikker",
   animations: "Animationer",
   n_open_one: "{n} åben",

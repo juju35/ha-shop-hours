@@ -34,6 +34,8 @@ export default {
   week: "Часы работы",
   no_shop: "Нет магазинов",
   add_shop: "Добавить магазин",
+  route: "Маршрут",
+  favourite: "Избранное",
   shops: "Магазины",
   animations: "Анимация",
   n_open_one: "{n} открыт",

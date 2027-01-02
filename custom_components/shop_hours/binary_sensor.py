@@ -9,7 +9,7 @@ from homeassistant.const import MATCH_ALL
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import CONF_DISTANCE, CONF_KIND, CONF_PHONE
+from .const import CONF_DISTANCE, CONF_KIND, CONF_PHONE, CONF_POSITION
 from .coordinator import ShopHoursConfigEntry
 from .entity import ShopEntity
 from .hours import Day, Span
@@ -57,11 +57,12 @@ class ShopOpen(ShopEntity, BinarySensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
-        """The kind of shop, its phone number, the next change and the week to come."""
+        """The kind of shop, where it is, its phone number, the next change and the week to come."""
         data = self.shop.subentry.data
         return {
             "kind": data.get(CONF_KIND, OTHER),
             "distance": data.get(CONF_DISTANCE),
+            "position": data.get(CONF_POSITION),
             "phone": data.get(CONF_PHONE) or None,
             "notice": int(self.shop_hours.notice.total_seconds() // 60),
             "next_change": self.shop.change.isoformat() if self.shop.change else None,

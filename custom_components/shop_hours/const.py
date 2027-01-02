@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "shop_hours"
-VERSION: Final = "1.2.1"
+VERSION: Final = "1.3.0"
 
 SUBENTRY_SHOP: Final = "shop"
 
@@ -28,6 +28,8 @@ CONF_HOLIDAYS_CLOSED: Final = "closed_on_holidays"
 CONF_OSM: Final = "osm"
 CONF_FOLLOW: Final = "follow"
 CONF_DISTANCE: Final = "distance"
+# Where it is: latitude and longitude. Not under these names: Home Assistant would put the shop on its map.
+CONF_POSITION: Final = "position"
 # Of a search.
 CONF_RADIUS: Final = "radius"
 DEFAULT_RADIUS: Final = 3

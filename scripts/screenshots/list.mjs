@@ -13,8 +13,8 @@ const one = (state) => ({ state, only: "bakery" });
 export const SHOTS = [
   // Three shops open out of five, the hours of the day.
   ...pair("card", { tag: "shop-hours-card", config: {} }),
-  // The week of one, opened.
-  ...pair("card-week", { tag: "shop-hours-card", config: {}, clicks: ['[data-arg="binary_sensor.pharmacy"]'] }),
+  // The week of one, opened, and made the favourite.
+  ...pair("card-week", { tag: "shop-hours-card", config: {}, clicks: ['[data-arg="binary_sensor.pharmacy"]', '[data-action="favourite"]'] }),
   // A public holiday the hours do not speak of.
   ...pair("card-unsure", { tag: "shop-hours-card", config: {}, hass: { state: "unsure" } }),
   // A single shop: its front, and its week under the day.

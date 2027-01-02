@@ -23,6 +23,7 @@ from .const import (
     CONF_NOTICE,
     CONF_OSM,
     CONF_PHONE,
+    CONF_POSITION,
     CONF_PROVINCE,
     CONF_SERVER,
     DEFAULT_NOTICE,
@@ -72,6 +73,7 @@ class ShopHours:
         self.shops: dict[str, Shop] = {}
         self.read_at: datetime | None = None
         self.last_error: str | None = None
+        self.writing = False
         self._holidays: dict[date, str] = {}
         self._year: int | None = None
         self._store = store_of(hass, entry.entry_id)
@@ -197,7 +199,8 @@ class ShopHours:
         self.read_at = dt_util.utcnow()
         await self._store.async_save({"read_at": self.read_at.isoformat()})
         self._read_later(READ_EVERY)
-        # Each change loads the place again (the update listener of the entry)
+        # Each change would load the place again (the update listener of the entry): once for all of them
+        self.writing, changed = True, False
         for one, subentry in followed.items():
             # Asked now, even when the map has none
             data = {CONF_PHONE: "", **subentry.data}
@@ -207,8 +210,12 @@ class ShopHours:
                 # One typed by hand stays until the map has one
                 if found.phone:
                     data[CONF_PHONE] = found.phone
-            if data != subentry.data:
-                self.hass.config_entries.async_update_subentry(self.entry, subentry, data=data)
+                if found.position:
+                    data[CONF_POSITION] = list(found.position)
+            changed |= self.hass.config_entries.async_update_subentry(self.entry, subentry, data=data)
+        self.writing = False
+        if changed:
+            self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
 
 
 def understood(hours: str) -> bool:

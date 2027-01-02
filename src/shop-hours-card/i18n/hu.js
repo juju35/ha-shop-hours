@@ -34,6 +34,8 @@ export default {
   week: "Nyitvatartás",
   no_shop: "Nincs üzlet",
   add_shop: "Üzlet hozzáadása",
+  route: "Útvonal",
+  favourite: "Kedvenc",
   shops: "Üzletek",
   animations: "Animációk",
   n_open_other: "{n} nyitva",

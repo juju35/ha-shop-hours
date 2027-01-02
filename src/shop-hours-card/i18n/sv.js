@@ -34,6 +34,8 @@ export default {
   week: "Öppettider",
   no_shop: "Ingen butik",
   add_shop: "Lägg till en butik",
+  route: "Vägbeskrivning",
+  favourite: "Favorit",
   shops: "Butiker",
   animations: "Animationer",
   n_open_one: "{n} öppen",

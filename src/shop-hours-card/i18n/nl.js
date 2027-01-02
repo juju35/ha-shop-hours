@@ -34,6 +34,8 @@ export default {
   week: "Openingstijden",
   no_shop: "Geen winkel",
   add_shop: "Winkel toevoegen",
+  route: "Route",
+  favourite: "Favoriet",
   shops: "Winkels",
   animations: "Animaties",
   n_open_other: "{n} open",

@@ -107,9 +107,12 @@ async def test_the_hours_are_read_again_once_a_week(hass: HomeAssistant, server,
     await clock(hass, freezer, "2027-01-10T18:35:00+01:00")
     assert server.asked == []
     await clock(hass, freezer, "2027-01-16T18:35:30+01:00")
-    assert server.asked == ["[out:json][timeout:25];(node(id:1););out tags;"]
+    assert server.asked == ["[out:json][timeout:25];(node(id:1););out tags center;"]
     assert entry.subentries["a"].data["hours"] == f"{WEEK}; PH off"
     assert hass.states.get("binary_sensor.pharmacie").attributes["phone"] == PHONE
+    attributes = hass.states.get("binary_sensor.pharmacie").attributes
+    assert attributes["position"] == [47.515345, 1.543219]
+    assert "latitude" not in attributes, "a shop has no place on the map of Home Assistant"
     assert await store_of(hass, "home").async_load()
     # Loaded again since: the week to wait goes on
     await clock(hass, freezer, "2027-01-20T18:35:30+01:00")
@@ -124,7 +127,7 @@ async def test_a_phone_number_never_asked_is_asked_once(hass: HomeAssistant, ser
     )
     await setup(hass, entry)
     await clock(hass, freezer, "2027-01-09T18:36:30+01:00")
-    assert server.asked == ["[out:json][timeout:25];(node(id:1,99););out tags;"]
+    assert server.asked == ["[out:json][timeout:25];(node(id:1,99););out tags center;"]
     assert [entry.subentries[key].data["phone"] for key in "ab"] == [PHONE, ""]
     # Not asked again before the next week, a restart included
     await hass.config_entries.async_reload(entry.entry_id)
@@ -169,7 +172,8 @@ async def test_unload_and_remove(hass: HomeAssistant, hass_storage) -> None:
 
 
 async def test_the_diagnostics_do_not_tell_where_the_home_is(hass: HomeAssistant) -> None:
-    entry = entry_of(pharmacy(), server="https://example.org/secret/interpreter")
+    where = subentry("c", "Placée", WEEK, position=[47.515345, 1.543219])
+    entry = entry_of(pharmacy(), where, server="https://example.org/secret/interpreter")
     await setup(hass, entry)
     told = await async_get_config_entry_diagnostics(hass, entry)
     assert (told["own_server"], told["shops"][0]["hours"]) == (True, WEEK)
@@ -187,3 +191,15 @@ async def test_the_cards_with_dashboards_in_yaml(hass: HomeAssistant, stub_front
     with patch("custom_components.shop_hours._lovelace_resources", return_value=(None, "yaml")):
         await setup(hass, entry_of())
     assert stub_frontend.call_args.args[1].startswith("/shop_hours_static/shop-hours-card.js?v=")
+
+
+async def test_a_weekly_reading_loads_the_place_again_once(hass: HomeAssistant, server, freezer) -> None:
+    followed = [subentry(key, key, WEEK, osm=f"node/{n}", follow=True, phone="") for n, key in enumerate("xyz", 1)]
+    server.elements = [{**server.elements[0], "id": n} for n in (1, 2, 3)]
+    entry = entry_of(*followed)
+    await setup(hass, entry)
+    with patch.object(hass.config_entries, "async_reload", wraps=hass.config_entries.async_reload) as reload:
+        await clock(hass, freezer, "2027-01-16T18:35:30+01:00")
+    assert all(entry.subentries[key].data["position"] for key in "xyz")
+    assert all(hass.states.get(f"binary_sensor.{key}").attributes["position"] for key in "xyz")
+    assert reload.call_count == 1

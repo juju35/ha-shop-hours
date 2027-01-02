@@ -34,6 +34,8 @@ export default {
   week: "Godziny otwarcia",
   no_shop: "Brak sklepu",
   add_shop: "Dodaj sklep",
+  route: "Trasa",
+  favourite: "Ulubione",
   shops: "Sklepy",
   animations: "Animacje",
   n_open_one: "{n} otwarty",

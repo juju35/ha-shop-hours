@@ -44,6 +44,7 @@ from .const import (
     CONF_NOTICE,
     CONF_OSM,
     CONF_PHONE,
+    CONF_POSITION,
     CONF_PROVINCE,
     CONF_RADIUS,
     CONF_SERVER,
@@ -250,6 +251,7 @@ class ShopFlow(ConfigSubentryFlow):
                 CONF_PHONE: shop.phone,
                 CONF_OSM: shop.id,
                 CONF_DISTANCE: shop.metres,
+                CONF_POSITION: list(shop.position) if shop.position else None,
                 CONF_FOLLOW: True,
             }
         if user_input is not None and not _check(user_input):
@@ -303,7 +305,7 @@ def _check(shop: dict[str, Any]) -> dict[str, str]:
 
 def _data(shop: dict[str, Any], known: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     """The title and the data of a shop."""
-    data = {key: value for key, value in known.items() if key in (CONF_OSM, CONF_DISTANCE)}
+    data = {key: value for key, value in known.items() if key in (CONF_OSM, CONF_DISTANCE, CONF_POSITION)}
     data |= {
         CONF_KIND: shop[CONF_KIND],
         CONF_HOURS: " ".join(shop[CONF_HOURS].split()),

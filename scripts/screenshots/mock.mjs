@@ -9,11 +9,11 @@ const weekOf = (usual, saturday = usual, sunday = [], more = {}) =>
 const SPLIT = [["09:00", "12:30"], ["14:00", "19:00"]];
 const BREAD = [["07:00", "13:00"], ["15:00", "19:30"]];
 
-const shop = (key, name, kind, on, change, week, distance = null, phone = null) => ({ key, name, kind, on, change: change && `2027-01-${change}:00+01:00`, week, distance, phone });
+const shop = (key, name, kind, on, change, week, distance = null, phone = null, position = null) => ({ key, name, kind, on, change: change && `2027-01-${change}:00+01:00`, week, distance, phone, position });
 const SHOPS = [
-  shop("pharmacy", "Central Pharmacy", "pharmacy", true, "09T19:00", weekOf(SPLIT, SPLIT, [], { 3: { hours: [], exceptional: true } }), 350, "+1 202-555-0143"),
-  shop("bakery", "Market Bakery", "bakery", true, "09T19:30", weekOf(BREAD, BREAD, [["07:00", "13:00"]], { 2: { hours: [] } }), 200, "+1 202-555-0178"),
-  shop("market", "Supermarket", "supermarket", true, "09T20:30", weekOf([["08:30", "20:30"]]), 1200),
+  shop("pharmacy", "Central Pharmacy", "pharmacy", true, "09T19:00", weekOf(SPLIT, SPLIT, [], { 3: { hours: [], exceptional: true } }), 350, "+1 202-555-0143", [47.515345, 1.543219]),
+  shop("bakery", "Market Bakery", "bakery", true, "09T19:30", weekOf(BREAD, BREAD, [["07:00", "13:00"]], { 2: { hours: [] } }), 200, "+1 202-555-0178", [47.514145, 1.543219]),
+  shop("market", "Supermarket", "supermarket", true, "09T20:30", weekOf([["08:30", "20:30"]]), 1200, null, [47.523145, 1.543219]),
   shop("recycling", "Recycling centre", "recycling", false, "11T09:00", weekOf([["09:00", "12:00"], ["14:00", "18:00"]])),
   shop("post", "Post office", "post", false, "11T09:00", weekOf([["09:00", "12:00"], ["14:00", "17:30"]], [["09:00", "12:00"]])),
 ];
@@ -44,7 +44,7 @@ export const mockShops = (state = "ok") => {
 export const mockHass = ({ dark = false, state = "ok", only = null, language = "en", clock = "12" } = {}) => {
   const shops = mockShops(state).filter((s) => !only || s.key === only);
   const id = (s) => `binary_sensor.${s.key}`;
-  const attributes = (s) => ({ friendly_name: s.name, kind: s.kind, distance: s.distance, phone: s.phone, notice: 30, next_change: s.change, week: s.week });
+  const attributes = (s) => ({ friendly_name: s.name, kind: s.kind, distance: s.distance, position: s.position, phone: s.phone, notice: 30, next_change: s.change, week: s.week });
   return {
     language,
     locale: { language, number_format: "language", time_format: clock },
