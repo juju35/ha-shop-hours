@@ -6,7 +6,8 @@ import { ICONS } from "./core.js";
 import { esc, navigate, svgIcon } from "./helpers.js";
 import { MAX_HOUSES, shopSvg, streetSvg } from "./scene.js";
 import { HOUSE, SHOP_W } from "./scene-art.js";
-import { axisOf, dialled, inOrder, shopIds, shopOf } from "./shop-data.js";
+import { axisOf, dialled, inOrder, routeTo, shopIds, shopOf } from "./shop-data.js";
+import { favouriteOf, setFavourite, store } from "./store.js";
 
 const HOUR = 3600000;
 // The street of a card without any shop yet, all closed.
@@ -31,11 +32,13 @@ export class ShopHoursCard extends IllustratedCard {
   _collect() {
     const now = this._now();
     const all = shopIds(this._hass, this._config).map((id) => shopOf(this._hass, id, now));
-    const shops = this._config.shops?.length ? all : inOrder(all);
+    const favourite = favouriteOf(this._config);
+    const shops = (this._config.shops?.length ? all : inOrder(all)).sort((a, b) => (b.id === favourite) - (a.id === favourite));
     const open = shops.filter((s) => s.open && !s.gone);
     const closed = shops.filter((s) => !s.open && !s.gone);
     this._data = {
       now,
+      favourite,
       shops,
       open,
       // The public holiday of today, when a shop is closed for it
@@ -165,7 +168,13 @@ export class ShopHoursCard extends IllustratedCard {
 
   _row(shop, axis, minute) {
     const hours = this._spans(shop.week[0]);
-    return `<button class="tile shop s-${shop.level}" data-key="s-${esc(shop.id)}" data-action="more" data-arg="${esc(shop.id)}" title="${esc(`${shop.name} · ${hours}`)}"><span class="top">${svgIcon(ICONS[`k_${shop.kind}`])}<span class="nm">${esc(shop.name)}</span><span class="say">${esc(this._say(shop))}</span></span>${this._bar(shop, axis, minute)}</button>`;
+    return `<button class="tile shop s-${shop.level}" data-key="s-${esc(shop.id)}" data-action="more" data-arg="${esc(shop.id)}" title="${esc(`${shop.name} · ${hours}`)}"><span class="top"><span class="who">${svgIcon(ICONS[`k_${shop.kind}`])}<span class="nm">${esc(shop.name)}</span>${shop.id === this._data.favourite ? svgIcon(ICONS.star, "fav") : ""}${shop.metres === null ? "" : `<span class="far">${esc(this._far(shop.metres))}</span>`}</span><span class="say">${esc(this._say(shop))}</span></span>${this._bar(shop, axis, minute)}</button>`;
+  }
+
+  // "350 m", "1.2 km".
+  _far(metres) {
+    const [n, unit, digits] = metres < 1000 ? [metres, "meter", 0] : [metres / 1000, "kilometer", 1];
+    return this._num(n, { style: "unit", unit, unitDisplay: "short", maximumFractionDigits: digits });
   }
 
   _spans(day) {
@@ -214,24 +223,37 @@ export class ShopHoursCard extends IllustratedCard {
     return number ? `<a class="tile act s-info" href="tel:${number}">${svgIcon(ICONS.phone)}<span>${esc(shop.phone)}</span></a>` : "";
   }
 
+  // The way there, and the star that puts it first: pointless for a shop alone.
+  _acts(shop, alone = false) {
+    const route = routeTo(shop);
+    const on = shop.id === this._data.favourite;
+    const way = route ? `<a class="tile act s-info" href="${esc(route)}" target="_blank" rel="noopener noreferrer">${svgIcon(ICONS.route)}<span>${esc(this._t("route"))}</span></a>` : "";
+    const star = alone ? "" : `<button class="tile act s-${on ? "warn" : "info"}" data-action="favourite" data-arg="${esc(shop.id)}" aria-pressed="${on}">${svgIcon(on ? ICONS.star : ICONS.star_off)}<span>${esc(this._t("favourite"))}</span></button>`;
+    return way || star ? `<div class="acts">${way}${star}</div>` : "";
+  }
+
   _body() {
     const { shops } = this._data;
     const axis = axisOf(shops);
     const minute = this._minute();
     const one = this._one();
-    return `${this._axis(axis, minute)}${shops.map((s) => this._row(s, axis, minute)).join("")}${one ? this._call(one) + this._week(one) : this._notes()}`;
+    return `${this._axis(axis, minute)}${shops.map((s) => this._row(s, axis, minute)).join("")}${one ? this._call(one) + this._acts(one, true) + this._week(one) : this._notes()}`;
   }
 
   // One shop: how it is now, and its week.
   _detailHtml() {
     const shop = this._data.shops.find((s) => s.id === this._detail.id);
     if (!shop) return "";
-    const head = `<span class="ci s-${shop.level}">${svgIcon(ICONS[`k_${shop.kind}`])}</span><div><h3 id="dlg-title">${esc(shop.name)}</h3><div class="sm">${esc(this._t(`k_${shop.kind}`))}</div></div>`;
-    return this._dialog(shop.level, head, `<div class="state">${esc(this._say(shop))}</div>${this._call(shop)}${this._week(shop)}`);
+    const head = `<span class="ci s-${shop.level}">${svgIcon(ICONS[`k_${shop.kind}`])}</span><div><h3 id="dlg-title">${esc(shop.name)}</h3><div class="sm">${esc([shop.metres === null ? "" : this._far(shop.metres), this._t(`k_${shop.kind}`)].filter(Boolean).join(" · "))}</div></div>`;
+    return this._dialog(shop.level, head, `<div class="state">${esc(this._say(shop))}</div>${this._call(shop)}${this._acts(shop)}${this._week(shop)}`);
   }
 
   _action(action, arg, ev) {
     if (action === "add") navigate("/config/integrations/integration/shop_hours");
-    else if (action === "more") this._openDetail({ id: arg }, ev?.detail === 0);
+    else if (action === "favourite") {
+      setFavourite(this._config, arg === this._data.favourite ? null : arg);
+      // The mini card beside it too
+      for (const card of new Set([this, ...store.cards])) card._data && card._redraw();
+    } else if (action === "more") this._openDetail({ id: arg }, ev?.detail === 0);
   }
 }

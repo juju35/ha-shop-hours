@@ -33,6 +33,9 @@ Home Assistant integration that answers **"is it still open?"**: the opening hou
 - **Your shops, found around your home**: pick them from OpenStreetMap by kind or by name, with their hours; or type the hours yourself
 - **Open or closed, and until when**: a sensor for each shop, with the time of its next change
 - **Its phone number**, called at a tap, when OpenStreetMap has it or when you type it
+- **The way there**: a button opens the route in Google Maps, for the shops found on OpenStreetMap
+- **Distance** from your home, beside the name of each shop found on the map
+- **Favourite**: a star puts a shop first in the list, in this browser
 - **Before it is too late**: an event when a shop opens or closes, and some time before (30 minutes, or as you choose)
 - **Public holidays** of your country and region. When the hours of a shop say nothing about them, the card warns that they may differ, unless you tell that it closes
 - **Unusual days**: two weeks of holidays, a day closed, other hours on Christmas Eve
@@ -92,7 +95,7 @@ If your dashboards are in YAML mode, the cards are loaded on every page without 
    - **Type its opening hours**: for a shop that is not on the map.
 3. **Configure**: how long before a change the event is sent (30 minutes by default), the country and region of the public holidays, and the OpenStreetMap server.
 
-The hours and the phone number of a shop found on the map are read again once a week. Correct one of them, and the shop is no longer followed: what you typed stays. A number added where the map has none changes nothing to that.
+The hours, the phone number and the position of a shop found on the map are read again once a week. Correct one of them, and the shop is no longer followed: what you typed stays. A number added where the map has none changes nothing to that.
 
 A shop is changed or removed from its menu (⋮), on the same page.
 
@@ -154,7 +157,7 @@ animations: true
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `shops` | list | all of them | Both: the sensors of the shops to show, in this order. Without it, the open ones come first, the first to close on top |
+| `shops` | list | all of them | Both: the sensors of the shops to show, in this order. Without it, the open ones come first, the first to close on top. The favourite comes before them all |
 | `title` | string | Shops (translated), or the name of a single shop | Both: title of the card |
 | `show_title` | boolean | `true` | Both: show the title |
 | `show_subtitle` | boolean | `true` | Both: the lines under the title |
@@ -178,7 +181,7 @@ The names below are for a shop called *Market Bakery*, in English; the ids follo
 
 | Entity | What it gives |
 |---|---|
-| `binary_sensor.market_bakery` | On while it is open; its attribute `phone` is its phone number |
+| `binary_sensor.market_bakery` | On while it is open; its attributes `phone`, `distance` (in metres) and `position` (latitude, longitude) come from OpenStreetMap when the shop was found there |
 | `sensor.market_bakery_next_change` | When it closes, or opens again |
 | `event.market_bakery_opening_hours` | `opened`, `closed`, `opening_soon` or `closing_soon`; its attribute `at` is the time of the change |
 
@@ -205,7 +208,7 @@ automation:
 
 ### Diagnostics
 
-**Settings → Devices & services → Shop Hours → ⋮ → Download diagnostics** gives the settings and the hours. The place, the names of the shops, their phone numbers, their distances and the address of the server are left out: the file can be attached to an issue.
+**Settings → Devices & services → Shop Hours → ⋮ → Download diagnostics** gives the settings and the hours. The place, the names of the shops, their phone numbers, their distances, their positions and the address of the server are left out: the file can be attached to an issue.
 
 ## Screenshots
 
@@ -308,6 +311,7 @@ A single shop: open, closing soon, closed, on a public holiday:
 - The hours are worked out in Home Assistant, every minute: nothing is asked to the Internet to know whether a shop is open.
 - **On a public holiday**, what the hours say about them (`PH`) counts first. When they say nothing, a shop follows its usual hours and the card tells that they may differ; with *Closed on public holidays* in its settings, it is closed.
 - **Once a week**, the hours of the shops found on OpenStreetMap are read again. Hours that are gone, or no longer understood, leave those known in place. Hours you corrected are not replaced, until you turn *Keep up with OpenStreetMap* on again.
+- **Directions** open Google Maps, which then knows the shop you go to. Nothing is sent to it before you tap the button. A shop typed by hand has no position, so no button.
 - When the server does not answer, it is asked again six hours later.
 - "Soon" is not sent again after a restart.
 

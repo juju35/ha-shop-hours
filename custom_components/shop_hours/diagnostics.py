@@ -21,7 +21,7 @@ from .coordinator import ShopHoursConfigEntry
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: ShopHoursConfigEntry) -> dict[str, Any]:
-    """The settings and the hours. No place, name, phone, distance or server: they tell the home, or a key."""
+    """The settings and the hours. No place, name, phone, distance, position or server: they tell the home, or a key."""
     hours = entry.runtime_data
     return {
         "version": VERSION,

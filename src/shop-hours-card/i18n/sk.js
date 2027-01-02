@@ -34,6 +34,8 @@ export default {
   week: "Otváracie hodiny",
   no_shop: "Žiadny obchod",
   add_shop: "Pridať obchod",
+  route: "Trasa",
+  favourite: "Obľúbené",
   shops: "Obchody",
   animations: "Animácie",
   n_open_one: "{n} otvorený",

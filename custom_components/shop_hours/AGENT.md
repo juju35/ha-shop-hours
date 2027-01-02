@@ -32,6 +32,9 @@ custom_components/shop_hours/
 - `requirements` takes a range for `holidays`: Home Assistant pins an exact version of it itself.
 - The weekly reading takes the phone number with the hours, in the same question; it never erases one. The
   shops added before 1.2.0 (no `phone` in their data) make it come at once, a single time: it then leaves one, even empty.
+- The position of a shop comes with the same reading. Its attribute is `position`, never `latitude` and `longitude`: with
+  these, Home Assistant would put the shop on its map.
+- The favourite is kept in the browser (`store.js`), by the `shops` option: the cards of the same shops share it.
 - A new kind needs its tags in `KINDS` of `osm.py`, its name in every translation (integration and cards), its icon in
   `core.js` and its front in `scene-art.js` (tests check them).
 - The errors of aiohttp hold the address asked, which may hold a key: `osm.py` replaces them (`from None`).

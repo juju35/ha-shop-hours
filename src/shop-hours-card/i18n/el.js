@@ -34,6 +34,8 @@ export default {
   week: "Ωράριο λειτουργίας",
   no_shop: "Κανένα κατάστημα",
   add_shop: "Προσθήκη καταστήματος",
+  route: "Διαδρομή",
+  favourite: "Αγαπημένο",
   shops: "Καταστήματα",
   animations: "Κινήσεις",
   n_open_one: "{n} ανοιχτό",

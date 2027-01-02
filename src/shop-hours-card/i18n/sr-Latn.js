@@ -34,6 +34,8 @@ export default {
   week: "Radno vreme",
   no_shop: "Nema prodavnice",
   add_shop: "Dodaj prodavnicu",
+  route: "Putanja",
+  favourite: "Omiljeno",
   shops: "Prodavnice",
   animations: "Animacije",
   n_open_one: "{n} otvorena",

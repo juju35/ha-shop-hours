@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { mockHass, NOW } from "../scripts/screenshots/mock.mjs";
 import { load } from "./load.mjs";
 
-const mc = load(["axisOf", "dialled", "inOrder", "minutesOf", "shopIds", "shopOf", "KINDS", "FRONTS", "STRINGS", "ICONS", "sceneStyle", "skySvg", "streetSvg", "shopSvg", "ShopHoursCard", "ShopHoursMiniCard", "ShopHoursCardEditor", "ShopHoursMiniCardEditor"]);
+const mc = load(["axisOf", "dialled", "inOrder", "minutesOf", "shopIds", "shopOf", "KINDS", "FRONTS", "STRINGS", "ICONS", "sceneStyle", "skySvg", "streetSvg", "shopSvg", "routeTo", "favouriteOf", "setFavourite", "ShopHoursCard", "ShopHoursMiniCard", "ShopHoursCardEditor", "ShopHoursMiniCardEditor"]);
 const plain = (x) => JSON.parse(JSON.stringify(x));
 
 const card = (Cls, config = {}, hass = mockHass(), now = NOW) => {
@@ -50,7 +50,7 @@ test("the hours of the bars: from 6 to 22, further when needed", () => {
 
 test("the full card: what is open, until when, the unusual day to come", () => {
   const all = spaced(said(card(mc.ShopHoursCard)));
-  has(all, ["Shops", "3 open", "Central Pharmacy", "Closes in 25 min", "Closes in 55 min", "Closes at 8:30 PM", "Opens Mon 9:00 AM", "6:35 PM", "Central Pharmacy · Tuesday, Jan 12 · Closed"]);
+  has(all, ["Shops", "3 open", "Central Pharmacy 350 m", "Closes in 25 min", "1.2 km", "Closes in 55 min", "Closes at 8:30 PM", "Opens Mon 9:00 AM", "6:35 PM", "Central Pharmacy · Tuesday, Jan 12 · Closed"]);
   assert.equal((card(mc.ShopHoursCard)._render().match(/class="tile shop/g) || []).length, 5);
   has(spaced(said(card(mc.ShopHoursCard, {}, mockHass({ language: "fr", clock: "24" })))), ["Commerces", "3 ouverts", "Ferme dans 25 min", "Ferme à 20:30", "Ouvre lun. 9:00"]);
 });
@@ -93,7 +93,7 @@ test("a shop opened: its week, the days told apart", () => {
   const el = card(mc.ShopHoursCard);
   click(el, "more", "binary_sensor.pharmacy");
   const popup = spaced(text(el._detailHtml()));
-  has(popup, ["Central Pharmacy", "Pharmacy", "Today", "9:00 AM–12:30 PM", "2:00 PM–7:00 PM", "Sunday Closed", "Tuesday, Jan 12", "Exceptional hours"]);
+  has(popup, ["Central Pharmacy", "350 m · Pharmacy", "Today", "9:00 AM–12:30 PM", "2:00 PM–7:00 PM", "Sunday Closed", "Tuesday, Jan 12", "Exceptional hours"]);
   assert.equal((el._detailHtml().match(/class="wd/g) || []).length, 7);
   click(el, "close");
   assert.equal(el._detail, null);
@@ -112,6 +112,47 @@ test("the phone number of a shop is called at a tap", () => {
   click(el, "more", "binary_sensor.market");
   assert.doesNotMatch(el._detailHtml(), /tel:/);
   assert.match(card(mc.ShopHoursCard, {}, mockHass({ only: "pharmacy" }))._render(), link);
+});
+
+test("the way to a shop, when its place is known", () => {
+  const way = /href="https:\/\/www\.google\.com\/maps\/dir\/\?api=1&amp;destination=47\.515345,1\.543219" target="_blank" rel="noopener noreferrer"/;
+  const el = card(mc.ShopHoursCard);
+  click(el, "more", "binary_sensor.pharmacy");
+  assert.match(el._detailHtml(), way);
+  click(el, "close");
+  click(el, "more", "binary_sensor.post");
+  assert.doesNotMatch(el._detailHtml(), /maps/);
+  for (const position of [undefined, null, [1], ["1", "2"], 'x"']) {
+    const hass = mockHass({ only: "pharmacy" });
+    hass.states["binary_sensor.pharmacy"].attributes.position = position;
+    assert.equal(mc.routeTo(mc.shopOf(hass, "binary_sensor.pharmacy", NOW)), "");
+  }
+  const alone = card(mc.ShopHoursCard, {}, mockHass({ only: "pharmacy" }))._render();
+  assert.match(alone, way);
+  assert.doesNotMatch(alone, /data-action="favourite"/);
+});
+
+test("the favourite comes first, on every card of the same shops", () => {
+  const first = (el) => {
+    el._collect();
+    return el._data.shops[0].kind;
+  };
+  const [full, mini] = [card(mc.ShopHoursCard), card(mc.ShopHoursMiniCard)];
+  const other = card(mc.ShopHoursCard, { shops: ["binary_sensor.bakery", "binary_sensor.post"] });
+  click(full, "more", "binary_sensor.post");
+  assert.match(full._detailHtml(), /aria-pressed="false"/);
+  click(full, "favourite", "binary_sensor.post");
+  assert.match(full._detailHtml(), /aria-pressed="true"/);
+  assert.deepEqual([full, mini, other].map(first), ["post", "post", "bakery"]);
+  assert.equal((full._body().match(/class="icon fav"/g) || []).length, 1);
+  // The header goes on telling the next to close
+  assert.equal(full._data.next.kind, "pharmacy");
+  click(full, "favourite", "binary_sensor.post");
+  assert.equal(first(full), "pharmacy");
+  // It wins over the order of the options too
+  mc.setFavourite(other._config, "binary_sensor.post");
+  assert.equal(first(other), "post");
+  mc.setFavourite(other._config, null);
 });
 
 test("a public holiday the hours do not speak of is told", () => {

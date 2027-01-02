@@ -23,6 +23,7 @@ from .const import (
     CONF_NOTICE,
     CONF_OSM,
     CONF_PHONE,
+    CONF_POSITION,
     CONF_PROVINCE,
     CONF_SERVER,
     DEFAULT_NOTICE,
@@ -207,6 +208,8 @@ class ShopHours:
                 # One typed by hand stays until the map has one
                 if found.phone:
                     data[CONF_PHONE] = found.phone
+                if found.position:
+                    data[CONF_POSITION] = list(found.position)
             if data != subentry.data:
                 self.hass.config_entries.async_update_subentry(self.entry, subentry, data=data)
 

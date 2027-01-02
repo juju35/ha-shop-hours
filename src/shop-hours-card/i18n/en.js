@@ -34,6 +34,8 @@ export default {
   week: "Opening hours",
   no_shop: "No shop",
   add_shop: "Add a shop",
+  route: "Directions",
+  favourite: "Favourite",
   shops: "Shops",
   animations: "Animations",
   n_open_other: "{n} open",

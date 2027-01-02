@@ -20,6 +20,12 @@ export const shopIds = (hass, config) => {
     .map((e) => e.entity_id);
 };
 
+// A latitude and a longitude, or null.
+const placeOf = (position) => (Array.isArray(position) && position.length === 2 && position.every(Number.isFinite) ? position : null);
+
+/** The way to a shop, from where one is. Nothing when its place is not known. */
+export const routeTo = (shop) => (shop.place ? `https://www.google.com/maps/dir/?api=1&destination=${shop.place.join(",")}` : "");
+
 /** A shop as it is now. `level`: ok (open), warn (it closes or opens soon), na (closed). */
 export const shopOf = (hass, id, now) => {
   const state = hass.states[id];
@@ -34,6 +40,8 @@ export const shopOf = (hass, id, now) => {
     id, gone, open, change, soon, week,
     name: device?.name_by_user || device?.name || a.friendly_name || id,
     kind: KINDS.includes(a.kind) ? a.kind : "other",
+    metres: Number.isFinite(a.distance) ? a.distance : null,
+    place: placeOf(a.position),
     phone: typeof a.phone === "string" ? a.phone : "",
     level: gone ? "na" : open ? (soon ? "warn" : "ok") : "na",
   };

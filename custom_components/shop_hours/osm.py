@@ -80,6 +80,7 @@ class Found:
     street: str
     metres: int
     phone: str = ""
+    position: tuple[float, float] | None = None
 
 
 class Read(NamedTuple):
@@ -87,6 +88,7 @@ class Read(NamedTuple):
 
     hours: str
     phone: str
+    position: tuple[float, float] | None = None
 
 
 def kind_of(tags: dict[str, Any]) -> str:
@@ -119,12 +121,12 @@ def search_query(home: tuple[float, float], radius: float, kind: str | None) -> 
 
 
 def hours_query(ids: list[str]) -> str:
-    """The question: the hours of these shops."""
+    """The question: the hours of these shops, and where they are."""
     asked: dict[str, list[str]] = {}
     for one in ids:
         if found := ID.fullmatch(one):
             asked.setdefault(found[1], []).append(found[2])
-    return f"[out:json][timeout:25];({''.join(f'{t}(id:{",".join(n)});' for t, n in asked.items())});out tags;"
+    return f"[out:json][timeout:25];({''.join(f'{t}(id:{",".join(n)});' for t, n in asked.items())});out tags center;"
 
 
 def _text(tags: dict[str, Any], *keys: str) -> str:
@@ -136,6 +138,15 @@ def phone_of(tags: dict[str, Any]) -> str:
     return _text(tags, "phone", "contact:phone", "mobile", "contact:mobile").split(";")[0].strip()
 
 
+def position_of(item: dict[str, Any]) -> tuple[float, float] | None:
+    """Where a shop is: its point, or the middle of its building."""
+    point = item if "lat" in item else item.get("center")
+    try:
+        return round(float(point["lat"]), 6), round(float(point["lon"]), 6)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def read_found(
     elements: list[dict[str, Any]], home: tuple[float, float], radius: float, kind: str | None, words: str = ""
 ) -> list[Found]:
@@ -143,11 +154,11 @@ def read_found(
     found = []
     for item in elements:
         tags = item.get("tags")
-        point = item if "lat" in item else item.get("center")
-        if not isinstance(tags, dict) or not isinstance(point, dict) or not tags.get("opening_hours"):
+        position = position_of(item)
+        if not isinstance(tags, dict) or position is None or not tags.get("opening_hours"):
             continue
         try:
-            away = metres(home, (float(point["lat"]), float(point["lon"])))
+            away = metres(home, position)
             one = f"{item['type']}/{int(item['id'])}"
         except (KeyError, TypeError, ValueError):
             continue
@@ -159,7 +170,7 @@ def read_found(
             continue
         street = _text(tags, "addr:street", "contact:street")
         hours = str(tags["opening_hours"])
-        found.append(Found(one, name, its_kind, hours, street, round(away), phone_of(tags)))
+        found.append(Found(one, name, its_kind, hours, street, round(away), phone_of(tags), position))
     return sorted(found, key=lambda shop: shop.metres)
 
 
@@ -222,10 +233,12 @@ class Osm:
         return read_found(answer, home, radius, kind, words)
 
     async def async_hours(self, ids: list[str]) -> dict[str, Read]:
-        """The hours and the phone number of these shops; one that is gone, or without hours any more, is missing."""
+        """What is read again of these shops; one that is gone, or without hours any more, is missing."""
         answer = await self._async_ask(hours_query(ids))
         return {
-            f"{item.get('type')}/{item.get('id')}": Read(str(item["tags"]["opening_hours"]), phone_of(item["tags"]))
+            f"{item.get('type')}/{item.get('id')}": Read(
+                str(item["tags"]["opening_hours"]), phone_of(item["tags"]), position_of(item)
+            )
             for item in answer
             if isinstance(item.get("tags"), dict) and item["tags"].get("opening_hours")
         }

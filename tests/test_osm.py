@@ -12,6 +12,7 @@ from custom_components.shop_hours.osm import (
     hours_query,
     kind_of,
     phone_of,
+    position_of,
     read_found,
     search_query,
 )
@@ -40,6 +41,8 @@ def test_the_nearest_first() -> None:
         ("way/5", "supermarket", 1112),
     ]
     assert (found[2].street, found[2].phone, found[1].phone) == ("Rue Haute", PHONE, "")
+    # A point, and the middle of a building
+    assert (found[2].position, found[3].position) == ((47.515345, 1.543219), (47.522345, 1.543219))
     assert [s.id for s in read_found(shops(), PLACE, 3, None, "marche BOULANGERIE")] == ["node/2"]
     assert [s.id for s in read_found(shops(), PLACE, 3, "pharmacy")] == ["node/1"]
     assert [s.id for s in read_found(shops(), PLACE, 1, None)] == ["node/3", "node/2", "node/1"]
@@ -60,6 +63,11 @@ def test_the_phone_number() -> None:
 
 def test_only_ids_are_asked() -> None:
     assert "node(id:1,2);way(id:5);" in hours_query(["node/1", "way/5", "node/2", "node/1);out;"])
+
+
+def test_a_place_that_is_not() -> None:
+    for item in ({}, {"lat": 1}, {"center": None}, {"lat": "x", "lon": 2}):
+        assert position_of(item) is None
 
 
 async def test_answers_that_are_not(hass: HomeAssistant, server) -> None:

@@ -160,7 +160,7 @@ export const BASE_STYLE = `
            overflow: auto; box-sizing: border-box; border-radius: 14px; padding: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.35);
            display: flex; flex-direction: column; gap: 12px; }
   /* A folded mini card or a card with little to show would cut the popup: it grows while the popup is open. */
-  ha-card.pop { min-height: 524px; }
+  ha-card.pop { min-height: 576px; }
   .mhead { display: flex; align-items: center; gap: 12px; }
   .mhead > div { flex: 1 1 auto; min-width: 0; }
   .mhead h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
@@ -179,12 +179,17 @@ export const CARD_STYLE = `
   @container (max-width: 439px) { .axis .near { display: none; } }
   @container (max-width: 359px) { .axis .mid { display: none; } }
   .act { flex-direction: row; padding: 10px 12px; align-items: center; justify-content: center; gap: 8px; font-size: 14px; line-height: 18px; font-weight: 500; text-align: center; text-decoration: none; color: var(--ct); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts > .act { flex: 1 1 110px; width: auto; }
   .act span { min-width: 0; overflow-wrap: anywhere; }
   button.shop { gap: 7px; padding: 9px 12px 11px; text-align: start; }
   .shop .top { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
-  .shop .top > .icon { color: var(--ct); }
-  .shop .top .nm { flex: 1 1 110px; white-space: nowrap; }
-  .shop .top .say { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ct); font-variant-numeric: tabular-nums; }
+  .who { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+  .who > .icon { color: var(--ct); }
+  .who .nm { flex: 0 1 auto; white-space: nowrap; }
+  .who > .fav { width: 14px; height: 14px; margin: 0 -2px; color: color-mix(in srgb, var(--cc-warn) 65%, var(--primary-text-color, #212121)); }
+  .far { flex: none; font-size: 12px; line-height: 16px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+  @container (max-width: 279px) { .who > .far { display: none; } }
+  .shop .top .say { margin-inline-start: auto; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ct); font-variant-numeric: tabular-nums; }
   .line { position: relative; display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--primary-text-color, #212121) 13%, transparent); }
   .line > b { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: color-mix(in srgb, var(--cc-ok) 42%, transparent); }
   .line > b.on { background: var(--c); }
@@ -193,6 +198,7 @@ export const CARD_STYLE = `
   .foot .icon { width: 16px; height: 16px; } .foot span { min-width: 0; overflow-wrap: anywhere; }
   .week { display: flex; flex-direction: column; padding: 6px 2px; border-radius: 10px; background: var(--cc-tile); }
   .wd { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2px 10px; align-items: baseline; padding: 5px 10px; border-radius: 8px; font-size: 13px; line-height: 18px; color: var(--primary-text-color); font-variant-numeric: tabular-nums; }
+  .wd > span:first-child::first-letter { text-transform: uppercase; }
   .wd.today { font-weight: 700; background: color-mix(in srgb, var(--cc-info) 12%, transparent); }
   .wd.none .h { color: var(--secondary-text-color); }
   .wd .h { display: flex; flex-wrap: wrap; gap: 0 14px; }
